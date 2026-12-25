@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Inverter và Mono khác nhau ở đâu</title>
+<meta name="claude:search" content="Bộ slide thuyết trình tiếng Việt, nền tối, 33 slide giới thiệu máy lạnh Inverter rồi so sánh với Mono. Có biểu đồ nhiệt độ, công suất, điện năng có nút chạy dừng, hình 2D về IPM, relay, cảm biến, ống mao dẫn, van tiết lưu điện tử có thanh trượt, quạt dàn nóng. Chuyển slide bằng mũi tên hai bên màn hình.">
+<meta name="theme-color" content="#0a1119">
+<meta name="description" content="Bộ 33 slide thuyết trình tiếng Việt có hoạt ảnh 2D, biểu đồ tương tác và mô phỏng so sánh máy lạnh Inverter và Mono.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Inverter và Mono khác nhau ở đâu? (33 slide tương tác)">
+<meta property="og:description" content="Giải thích dễ hiểu nguyên lý biến tần, chu trình làm lạnh, sơ đồ khối mạch điện, van tiết lưu điện tử (EEV) và lưu ý sửa chữa bo mạch Inverter.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a1119;--pn:#111c28;--ln:#27394b;--ink:#e9f1f5;--mu:#9db0bc;--m:#ffb454;--i:#4fd1e0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+.wrap{max-width:1260px;margin:0 auto;padding:12px}
+@media (min-width:900px){.wrap{padding:12px 72px}}
+.stage{position:relative;background:var(--pn);border:1px solid var(--ln);border-radius:16px;padding:clamp(12px,2.2vh,26px) clamp(14px,2.5vw,30px);min-height:calc(100dvh - 24px);display:flex;flex-direction:column}
+.sc{display:flex;flex-direction:column;gap:clamp(8px,1.4vh,14px);flex:1;min-height:0;width:100%}
+.stage.fit{height:calc(100dvh - 24px);overflow:hidden}
+.stage.scroll-ok{height:auto;min-height:calc(100dvh - 24px);overflow:visible}
+.stage.zoomed{height:auto;min-height:calc(100dvh - 24px);overflow:visible}
+.num{position:absolute;top:12px;right:16px;color:var(--mu);font-size:.9rem;font-weight:500;z-index:3}
+h1{margin:0;padding-right:70px;font-size:clamp(1.28rem,2.6vw,2.15rem);line-height:1.15}
+.hb{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--m) 50%,var(--i) 50%);width:110px;flex-shrink:0}
+.pt{margin:0;font-size:clamp(1rem,1.8vw,1.4rem);font-weight:500;color:var(--i)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.5vw,16px);flex:1;min-height:0;align-items:stretch}
+.cols.one{grid-template-columns:minmax(0,760px);justify-content:center}
+.col{border:1px solid;border-radius:12px;padding:clamp(10px,1.5vh,16px) clamp(12px,1.7vw,18px);display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0}
+.col.m{border-color:#ffb45466;background:#ffb4540f}.col.i{border-color:#4fd1e066;background:#4fd1e00f}
+.col h3{margin:0;font-size:clamp(.98rem,1.4vw,1.1rem);display:flex;align-items:center;gap:8px;flex-shrink:0}
+.col h3:before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor;flex-shrink:0}
+.m h3{color:var(--m)}.i h3{color:var(--i)}
+.col p,.col li{font-size:clamp(.92rem,1.35vw,1.16rem);line-height:1.42}
+.col p{margin:0}.col ul{margin:0;padding-left:1.2em}.col li{margin:4px 0}
+.chips{margin:4px 0 0}.chips span{display:inline-block;border:1px solid var(--i);color:var(--i);border-radius:999px;padding:4px 14px;margin:6px 8px 0 0;font-size:.95rem}.chips p{margin:10px 0 0;font-size:.95rem;color:var(--mu)}.df{margin:0 0 10px;font-size:clamp(1.05rem,1.8vw,1.35rem)}.art{border:1px solid var(--ln);border-radius:12px;padding:clamp(8px,1.2vh,12px);background:#0c1620;min-height:0}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--mu);font-size:10px;font-family:inherit}
+.stage.fit .art > svg,.stage.fit .art .an svg{max-height:46dvh}
+.stage.fit.cover .cw svg{max-height:48dvh}
+.stage.fit .col .cw svg{max-height:26dvh}
+.stage.fit .col .stk .cw svg{max-height:19dvh}
+.stage.fit .col .an svg{max-height:26dvh}
+.stage.fit .col .stk .an svg{max-height:20dvh}
+.chart,.an{position:relative}
+.pp{position:absolute;right:4px;top:0;z-index:2;border:1px solid var(--ln);background:#0a1119;color:var(--ink);border-radius:999px;padding:4px 12px;font:inherit;font-size:.8rem;cursor:pointer}
+.ct{font-weight:700;font-size:.92rem;margin:0 70px 2px 0;color:var(--ink)}
+.cap{font-size:.82rem;color:var(--mu);margin-top:4px}.cap span{display:block}.cap span:first-child{color:var(--ink)}
+.stk{display:flex;flex-direction:column;gap:14px}
+.sl{display:flex;flex-direction:column;gap:4px;font-size:.9rem;margin-top:6px}
+input[type=range]{width:100%;accent-color:var(--i)}
+.bt{display:flex;gap:8px;margin-top:6px;align-items:center;font-size:.9rem}
+.bt button{font:inherit;border:1px solid var(--ln);background:#0a1119;color:var(--ink);border-radius:999px;padding:5px 14px;cursor:pointer}
+.bt button.on{background:var(--i);color:#06222a;border-color:var(--i)}
+.pp:focus-visible,.bt button:focus-visible,.ctl button:focus-visible,input:focus-visible{outline:3px solid var(--i);outline-offset:2px}
+.cover{justify-content:center}.cover h1{font-size:clamp(2rem,6vw,3.6rem);text-align:center;padding:0 40px}.cover .hb,.cover .pt{margin-left:auto;margin-right:auto;text-align:center}
+.cover .cw{width:100%;max-width:760px;margin:8px auto 0}
+.ctl{position:fixed;top:50%;left:0;right:0;transform:translateY(-50%);display:flex;justify-content:space-between;padding:0 8px;pointer-events:none;z-index:9}
+.ctl button{pointer-events:auto;width:52px;height:52px;border-radius:50%;border:1px solid var(--ln);background:#0a1119cc;color:var(--ink);font-size:1.9rem;line-height:1;padding:0 0 5px;cursor:pointer;opacity:.7}
+.ctl button:hover:not(:disabled){opacity:1}.ctl button:disabled{opacity:.15;cursor:default}
+[data-s],[data-only]{opacity:0;transition:opacity .6s}[data-s].on,[data-only].on{opacity:1}
+[data-rot]{transition:transform 1.1s ease;transform-box:fill-box;transform-origin:center}
+.fl,.fr{stroke-dasharray:7 6;animation:dash 1s linear infinite;animation-play-state:paused}
+.fr{animation-direction:reverse}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin var(--d,1s) linear infinite;animation-play-state:paused}
+.run .fl,.run .fr,.run .spin{animation-play-state:running}.wind{opacity:0;transition:opacity .4s}.run .wind{opacity:.9}.fl,.fr{animation-duration:var(--fd,1s)}
+@keyframes dash{to{stroke-dashoffset:-26}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.gr{transform-box:fill-box;transform-origin:50% 100%;animation:grow 1.2s ease both}
+@keyframes grow{from{transform:scaleY(0)}}
+.sec{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;border:1px solid var(--ln);background:#0c1620;color:var(--mu);border-radius:999px;padding:4px 12px;font-size:.82rem;font-weight:500;letter-spacing:.2px;margin-right:74px}
+.sec b{color:var(--i);font-weight:700}
+.stage.scroll-ok{min-height:calc(100vh - 28px);height:auto}
+.inv-page{display:flex;flex-direction:column;gap:18px}
+.inv-hero{border:1px solid #4fd1e055;background:linear-gradient(135deg,#0f2330,#0c1620);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.inv-hero p{margin:0;font-size:clamp(1.05rem,1.9vw,1.3rem);line-height:1.6}
+.inv-hero .lead{font-size:clamp(1.15rem,2.1vw,1.45rem);color:var(--ink)}
+.inv-hero b{color:var(--i)}
+.inv-sec-t{margin:0 0 8px;font-size:1.12rem;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:8px}
+.inv-sec-t span{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--i);color:#06222a;font-size:.82rem;font-weight:700;flex-shrink:0}
+.inv-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.inv-step{border:1px solid var(--ln);border-radius:12px;padding:14px;background:#0c1620;display:flex;flex-direction:column;gap:6px}
+.inv-step .tag{font-size:.78rem;font-weight:700;color:var(--i);text-transform:uppercase;letter-spacing:.4px}
+.inv-step h4{margin:0;font-size:1.02rem;color:var(--ink)}
+.inv-step p{margin:0;font-size:.94rem;color:var(--mu);line-height:1.5}
+.car-m{transform-box:fill-box;transform-origin:center;animation:none}
+.run .car-m{animation:carMono 4.4s steps(1,end) infinite,carMonoMove 4.4s linear infinite}
+.run .car-i{animation:carInv 4.4s ease-in-out infinite}
+@keyframes carMonoMove{0%{transform:translateX(0)}22%{transform:translateX(150px)}40%{transform:translateX(150px)}66%{transform:translateX(330px)}82%{transform:translateX(330px)}100%{transform:translateX(470px)}}
+@keyframes carMono{0%,21%,41%,65%,83%,100%{opacity:1}}
+@keyframes carInv{0%{transform:translateX(0)}100%{transform:translateX(470px)}}
+.wv-anim{stroke-dasharray:12 8;animation:dash 1.2s linear infinite;animation-play-state:paused}
+.run .wv-anim{animation-play-state:running}
+.inv-note{font-size:.92rem;color:var(--mu);margin:0;line-height:1.5}
+.inv-note b{color:var(--ink)}
+.inv-next{border:1px dashed #4fd1e066;border-radius:12px;padding:12px 16px;background:#4fd1e00d;font-size:.98rem;color:var(--ink)}
+.bt button.m-on{background:var(--m);color:#2b1900;border-color:var(--m)}
+.bt button.off-on{background:#344757;color:#e9f1f5;border-color:#60788b}
+@media (max-width:720px){.inv-grid3{grid-template-columns:1fr}.sec{margin-right:64px;font-size:.76rem}}
+@media (max-width:640px){.cols{grid-template-columns:1fr}.ctl button{width:42px;height:42px;font-size:1.5rem}}
+.zm{position:fixed;right:12px;bottom:12px;z-index:20;display:flex;align-items:center;gap:2px;background:#0a1119e6;border:1px solid var(--ln);border-radius:999px;padding:3px;backdrop-filter:blur(6px);box-shadow:0 4px 18px #00000055}
+.zm button{border:0;background:transparent;color:var(--ink);font:inherit;font-size:.82rem;font-weight:700;min-width:30px;height:30px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0 6px;transition:background .15s}
+.zm button:hover:not(:disabled){background:#1e3042}
+.zm button:disabled{opacity:.3;cursor:default}
+.zm button:focus-visible{outline:2px solid var(--i);outline-offset:1px}
+.zm .zl{font-size:.76rem;color:var(--i);min-width:44px;font-weight:700}
+.stage.scroll-ok .sc,.stage.zoomed .sc{padding-bottom:52px}
+@media (max-width:768px){
+ .wrap{padding:8px 8px 66px}
+ .stage,.stage.fit{height:auto;min-height:calc(100dvh - 16px);overflow:visible;padding:12px 12px 16px}
+ .cols{grid-template-columns:1fr}
+ .ctl button{width:38px;height:38px;font-size:1.45rem;opacity:.55}
+ .ctl{padding:0 4px}
+ .zm{right:10px;bottom:10px}
+ .stage.fit .art > svg,.stage.fit .art .an svg,.stage.fit.cover .cw svg,.stage.fit .col .cw svg,.stage.fit .col .stk .cw svg,.stage.fit .col .an svg,.stage.fit .col .stk .an svg{max-height:none}
+}
+@media (prefers-reduced-motion:reduce){.gr{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="stage" id="st"></div></div>
+<div class="ctl"><button id="pv" aria-label="Slide trước">‹</button><button id="nx" aria-label="Slide sau">›</button></div>
+<div class="zm" role="group" aria-label="Phóng to thu nhỏ"><button id="zmOut" aria-label="Thu nhỏ" title="Thu nhỏ (−)">−</button><button id="zmReset" class="zl" aria-label="Đặt lại 100%" title="Đặt lại 100% (0)">100%</button><button id="zmIn" aria-label="Phóng to" title="Phóng to (+)">+</button><button id="fsBtn" aria-label="Toàn màn hình" title="Toàn màn hình">⛶</button></div>
+<script>
+var M="#ffb454",I="#4fd1e0",G="#9db0bc",PI=Math.PI,sin=Math.sin,cos=Math.cos,E=Math.exp;
+var F={
+ tm:function(x){return x<.4?.1+1.25*x:.6+.17*sin(2*PI*(x-.4)/.3)*(1-.25*(x-.4))},
+ ti:function(x){return x<.2?.1+.5*(1-Math.pow(1-x/.2,2)):.6+.03*sin(2*PI*(x-.2)/.35)},
+ pm:function(x){return (x<.3||(x>.45&&x<.65)||(x>.8&&x<.9))?.9:0},
+ pi:function(x){return .25+.65*E(-6*x)+.03*sin(14*x)},
+ em:function(x){return .05+.9*x},
+ ei:function(x){return .05+.2*(1-E(-8*x))+.3*x}
+};
+function X(o,e){var r={},k;for(k in o)r[k]=o[k];for(k in e)r[k]=e[k];return r}
+function div(c,h){var d=document.createElement("div");d.className=c||"";if(h)d.innerHTML=h;return d}
+var TM={t:"Nhiệt độ phòng theo thời gian",yl:"Nhiệt độ (°C)",yn:"nhiệt độ phòng (°C)",set:.6,s:[{f:F.tm,c:M}],cap:["Đường cam: nhiệt độ phòng của máy Mono","Nét đứt ngang: nhiệt độ cài đặt"]};
+var TI=X(TM,{s:[{f:F.ti,c:I}],cap:["Đường xanh: nhiệt độ phòng của máy Inverter","Nét đứt ngang: nhiệt độ cài đặt"]});
+var PM={t:"Công suất máy nén theo thời gian",yl:"Công suất",yn:"công suất máy nén",fill:1,s:[{f:F.pm,c:M}],cap:["Khối cam: máy nén chạy hết công suất (BẬT)","Chỗ trống: máy nén ngắt (TẮT)"]};
+var PIv=X(PM,{s:[{f:F.pi,c:I}],cap:["Vùng xanh: công suất máy nén, cao lúc đầu rồi giảm để duy trì nhiệt độ"]});
+var C={
+ both:{t:"Nhiệt độ phòng theo thời gian: Mono và Inverter",yl:"Nhiệt độ (°C)",yn:"nhiệt độ phòng (°C)",set:.6,s:[{f:F.tm,c:M,n:"Mono"},{f:F.ti,c:I,n:"Inverter"}],cap:["Đường cam: máy Mono, dao động lớn","Đường xanh: máy Inverter, gần như phẳng","Nét đứt ngang: nhiệt độ cài đặt"]},
+ tm:X(TM,{h:125}),ti:X(TI,{h:125}),pm:X(PM,{h:125}),pi:X(PIv,{h:125}),
+ rm:X(TM,{t:"Thời gian đạt nhiệt độ và độ dao động",marks:[[.4,"T"]],band:[.17,"±2–3°C"],cap:["Đường cam: nhiệt độ phòng của máy Mono","Nét đứt dọc T: lúc nhiệt độ chạm mức cài đặt","Dải cam: biên độ dao động ±2–3°C"]}),
+ ri:X(TI,{t:"Thời gian đạt nhiệt độ và độ dao động",marks:[[.2,"½T"]],band:[.03,"±0,5°C"],cap:["Đường xanh: nhiệt độ phòng của máy Inverter","Nét đứt dọc ½T: chạm mức cài đặt sau khoảng một nửa T","Dải xanh: biên độ dao động ±0,5°C"]}),
+ em:{t:"Điện năng tiêu thụ cộng dồn",yl:"Điện năng (kWh)",yn:"điện năng đã tiêu thụ cộng dồn (kWh)",s:[{f:F.em,c:M}],cap:["Đường cam: máy Mono, tăng nhanh vì luôn chạy hết công suất khi hoạt động"]},
+ ei:{t:"Điện năng tiêu thụ cộng dồn",yl:"Điện năng (kWh)",yn:"điện năng đã tiêu thụ cộng dồn (kWh)",s:[{f:F.em,c:M,n:"Mono (so sánh)",dash:1,o:.45},{f:F.ei,c:I,n:"Inverter"}],cap:["Đường xanh: máy Inverter, dốc ít hơn nên cùng thời gian dùng tốn ít điện hơn","Đường cam nét đứt: máy Mono để so sánh"]}
+};
+function chart(sp){
+ var H=sp.h||170,y0=H-30,R=y0-14,z=sp.z||1;sp.y0=y0;sp.R=R;
+ var w=div("cw"),d=div("chart");
+ var h='<svg viewBox="0 0 300 '+H+'" role="img" aria-label="'+sp.t+'"><path d="M36 8V'+y0+'H292" fill="none" stroke="'+G+'" stroke-width="1.2"/><path d="M33 13L36 7L39 13M286 '+(y0-3)+'L292 '+y0+'L286 '+(y0+3)+'" fill="none" stroke="'+G+'"/>';
+ if(sp.band){var mx0=36+sp.marks[0][0]*254,bt=y0-(sp.set+sp.band[0])*R;h+='<rect x="'+mx0+'" y="'+bt+'" width="'+(290-mx0)+'" height="'+(2*sp.band[0]*R)+'" fill="'+sp.s[0].c+'" fill-opacity=".16"/><text x="290" y="'+(bt-3)+'" text-anchor="end" style="fill:'+sp.s[0].c+'">'+sp.band[1]+'</text>'}
+ if(sp.set!=null){var ys=y0-sp.set*R;h+='<line x1="36" x2="290" y1="'+ys+'" y2="'+ys+'" stroke="'+G+'" stroke-dasharray="4 4" opacity=".7"/><text x="40" y="'+(ys-4)+'">Cài đặt</text>'}
+ (sp.marks||[]).forEach(function(m){var x=36+m[0]*254;h+='<line x1="'+x+'" x2="'+x+'" y1="12" y2="'+y0+'" stroke="'+G+'" stroke-dasharray="2 3"/><text x="'+x+'" y="'+(y0+11)+'" text-anchor="middle" style="fill:#e9f1f5">'+m[1]+'</text>'});
+ h+='<text transform="translate(11 '+(y0/2+8)+') rotate(-90)" text-anchor="middle">'+sp.yl+'</text><text x="291" y="'+(H-6)+'" text-anchor="end">Thời gian</text>';
+ sp.s.forEach(function(s,k){h+='<path fill="'+(sp.fill?s.c:"none")+'" fill-opacity=".35" stroke="'+s.c+'" stroke-width="2.5" stroke-linejoin="round"'+(s.dash?' stroke-dasharray="5 4"':'')+(s.o?' opacity="'+s.o+'"':'')+'/><circle r="4" fill="'+s.c+'"/>';if(s.n)h+='<text x="'+(46+k*100)+'" y="14" style="fill:'+s.c+'">● '+s.n+'</text>'});
+ d.innerHTML=h+'</svg><button class="pp"></button>';
+ var c={sp:sp,z:z,p:1,on:false,cv:d.querySelectorAll("path[stroke-width='2.5']"),dt:d.querySelectorAll("circle"),b:d.querySelector(".pp")};
+ c.b.onclick=function(){c.on=!c.on;if(c.on&&c.p>=1)c.p=0;lab(c)};lab(c);draw(c,1);live.push(c);
+ w.appendChild(div("ct",sp.t));w.appendChild(d);
+ w.appendChild(div("cap",["Trục dọc (y): "+sp.yn+" · Trục ngang (x): thời gian (t)"].concat(sp.cap||[]).map(function(x){return "<span>"+x+"</span>"}).join("")));
+ return w;
+}
+function lab(c){c.b.textContent=c.on?"❚❚ Dừng":"▶ Chạy";c.b.setAttribute("aria-label",c.on?"Tạm dừng biểu đồ":"Chạy biểu đồ")}
+function draw(c,p){
+ var sp=c.sp,n=Math.max(2,Math.round(160*p));
+ sp.s.forEach(function(s,k){
+  var d="",x,y;
+  for(var i=0;i<=n;i++){x=36+i/160*254;y=sp.y0-Math.max(0,Math.min(1,s.f(i/160*c.z)))*sp.R;d+=(i?"L":"M")+x.toFixed(1)+" "+y.toFixed(1)}
+  if(sp.fill)d+="L"+x.toFixed(1)+" "+sp.y0+"L36 "+sp.y0+"Z";
+  c.cv[k].setAttribute("d",d);c.dt[k].setAttribute("cx",x);c.dt[k].setAttribute("cy",y);
+ });
+}
+var last=0,live=[];
+function tick(t){var dt=Math.min(t-last,50);last=t;live.forEach(function(c){if(c.on){c.p+=dt/6500;if(c.p>1.2)c.p=0;draw(c,Math.min(c.p,1))}});requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+function anim(svg,lb){
+ lb=lb||"Chạy";var d=div("an");d.innerHTML='<div>'+svg+'</div><button class="pp">▶ '+lb+'</button>';
+ var b=d.querySelector(".pp");b.onclick=function(){var r=d.classList.toggle("run");b.textContent=r?"❚❚ Dừng":"▶ "+lb};return d;
+}
+function capEl(a){return div("cap",a.map(function(x){return "<span>"+x+"</span>"}).join(""))}
+function T(x,y,t,o){return '<text x="'+x+'" y="'+y+'"'+(o?' '+o:'')+'>'+t+'</text>'}
+function mkr(n,x,y){return '<circle cx="'+x+'" cy="'+y+'" r="8" fill="#ff5d5d"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" style="fill:#fff;font-weight:700;font-size:11px">'+n+'</text>'}
+function fanG(cx,cy,r,col){var h='<g class="spin">';for(var a=0;a<360;a+=90)h+='<ellipse cx="'+cx+'" cy="'+(cy-r*.5)+'" rx="'+(r*.24)+'" ry="'+(r*.5)+'" fill="'+col+'" fill-opacity=".75" transform="rotate('+a+' '+cx+' '+cy+')"/>';return h+'<circle cx="'+cx+'" cy="'+cy+'" r="'+(r*.16)+'" fill="#e9f1f5"/></g>'}
+var ST='stroke-width="2" fill="#0f2330"';
+/* linh kiện 2D thực tế, khung 76x74, nhãn bên dưới */
+var _icId=0;
+var IC={
+ relay:function(c,p){
+  return '<defs><linearGradient id="'+p+'rb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1e3449"/><stop offset=".6" stop-color="#152738"/><stop offset="1" stop-color="#0f1d2a"/></linearGradient></defs>'
+  /* 2 chân cắm cos đồng trên nóc (COM, NO) */
+  +'<rect x="20" y="5" width="9" height="13" rx="1" fill="#d8b46c" stroke="#8f6f32" stroke-width=".8"/><circle cx="24.5" cy="9.5" r="1.6" fill="#0c1620"/>'
+  +'<rect x="47" y="5" width="9" height="13" rx="1" fill="#d8b46c" stroke="#8f6f32" stroke-width=".8"/><circle cx="51.5" cy="9.5" r="1.6" fill="#0c1620"/>'
+  /* 4 chân hàn xuống bo mạch */
+  +'<rect x="17" y="59" width="3.6" height="11" rx=".8" fill="#b8ccd8"/>'
+  +'<rect x="29" y="59" width="3.6" height="11" rx=".8" fill="#b8ccd8"/>'
+  +'<rect x="44" y="59" width="3.6" height="11" rx=".8" fill="#b8ccd8"/>'
+  +'<rect x="56" y="59" width="3.6" height="11" rx=".8" fill="#b8ccd8"/>'
+  /* thân rơ-le khối hộp nhìn hơi từ trên */
+  +'<path d="M10 22L17 16H59L66 22Z" fill="#29435c" stroke="#486882" stroke-width="1"/>'
+  +'<rect x="10" y="22" width="56" height="38" rx="2.5" fill="url(#'+p+'rb)" stroke="#486882" stroke-width="1.2"/>'
+  +'<rect x="10" y="22" width="56" height="4" rx="1" fill="'+c+'" opacity=".85"/>'
+  /* ký hiệu in trên vỏ */
+  +'<text x="38" y="34" text-anchor="middle" style="fill:#e9f1f5;font-size:6.8px;font-weight:700;letter-spacing:.2px">20A 250V~</text>'
+  +'<rect x="17" y="39" width="14" height="8" rx="1" fill="none" stroke="'+c+'" stroke-width="1"/><path d="M17 47l14-8" stroke="'+c+'" stroke-width=".9" opacity=".8"/>'
+  +'<path d="M36 43h5M41 43l9-4.5M52 39h6M52 47h6" stroke="#c7d8e4" stroke-width="1.2" fill="none" stroke-linecap="round"/><circle cx="41" cy="43" r="1.4" fill="#c7d8e4"/><circle cx="52" cy="39" r="1.4" fill="#c7d8e4"/><circle cx="52" cy="47" r="1.4" fill="#c7d8e4"/>'
+  +'<text x="38" y="55.5" text-anchor="middle" style="fill:#9db0bc;font-size:5.8px">12VDC COIL</text>';
+ },
+ cap:function(c,p){
+  return '<defs><linearGradient id="'+p+'al" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#536878"/><stop offset=".28" stop-color="#a6bac7"/><stop offset=".55" stop-color="#7c92a2"/><stop offset=".85" stop-color="#485c6b"/><stop offset="1" stop-color="#31424e"/></linearGradient></defs>'
+  /* đế tròn */
+  +'<ellipse cx="38" cy="66" rx="19" ry="5" fill="#2c3c48" stroke="#536878" stroke-width="1"/>'
+  /* thân trụ nhôm */
+  +'<path d="M19 18V66A19 5 0 0 0 57 66V18Z" fill="url(#'+p+'al)" stroke="#627888" stroke-width="1"/>'
+  /* nhãn thông số trên thân */
+  +'<path d="M19 34A19 5 0 0 0 57 34V51A19 5 0 0 1 19 51Z" fill="#132230" opacity=".82"/>'
+  +'<path d="M19 34A19 5 0 0 0 57 34" fill="none" stroke="'+c+'" stroke-width="1.4"/>'
+  +'<text x="38" y="43.5" text-anchor="middle" style="fill:#e9f1f5;font-size:7.6px;font-weight:700">35µF</text>'
+  +'<text x="38" y="51.5" text-anchor="middle" style="fill:'+c+';font-size:6.2px;font-weight:700">450V~</text>'
+  /* nắp trên */
+  +'<ellipse cx="38" cy="18" rx="19" ry="5.6" fill="#9fb3c0" stroke="#c8d6df" stroke-width="1"/>'
+  +'<ellipse cx="38" cy="18" rx="15.5" ry="4" fill="#6f8594"/>'
+  /* 2 cặp cọc cắm và vách cách điện */
+  +'<rect x="35.8" y="10" width="4.4" height="10" rx="1" fill="#1d2d3b" stroke="#485c6b" stroke-width=".8"/>'
+  +'<rect x="25" y="7" width="3.5" height="11" rx=".6" fill="#dde7ee"/><rect x="29.5" y="8" width="3.5" height="10" rx=".6" fill="#b8c9d6"/>'
+  +'<rect x="43" y="8" width="3.5" height="10" rx=".6" fill="#b8c9d6"/><rect x="47.5" y="7" width="3.5" height="11" rx=".6" fill="#dde7ee"/>';
+ },
+ bridge:function(c,p){
+  return '<defs><linearGradient id="'+p+'br" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c353e"/><stop offset=".5" stop-color="#181e24"/><stop offset="1" stop-color="#10151a"/></linearGradient></defs>'
+  /* 4 chân kim loại thẳng hàng KBJ/GBU */
+  +[19.5,31.8,44.2,56.5].map(function(lx){return '<path d="M'+(lx-2.2)+' 47H'+(lx+2.2)+'L'+(lx+1.5)+' 52V68H'+(lx-1.5)+'V52Z" fill="#c7d5de" stroke="#6d808f" stroke-width=".6"/>'}).join("")
+  /* thân cầu diode dẹt đen có vát góc trái đánh dấu cực + */
+  +'<path d="M16 11H64Q68 11 68 15V47H8V19Z" fill="url(#'+p+'br)" stroke="#536574" stroke-width="1.2"/>'
+  +'<path d="M16.5 12H63.5Q66.5 12 66.5 15V17H10.5Z" fill="#3a4652" opacity=".45"/>'
+  /* lỗ bắt vít vào tản nhiệt */
+  +'<circle cx="38" cy="21" r="5.5" fill="#0c1620" stroke="#6c7f8e" stroke-width="1.3"/>'
+  +'<circle cx="38" cy="21" r="3.4" fill="none" stroke="#31414e" stroke-width="1"/>'
+  /* gạch đánh dấu cực + */
+  +'<text x="19.5" y="42" text-anchor="middle" style="fill:'+c+';font-size:10px;font-weight:700">+</text>'
+  +'<text x="31.8" y="42" text-anchor="middle" style="fill:#e9f1f5;font-size:10px;font-weight:700">~</text>'
+  +'<text x="44.2" y="42" text-anchor="middle" style="fill:#e9f1f5;font-size:10px;font-weight:700">~</text>'
+  +'<text x="56.5" y="42" text-anchor="middle" style="fill:#e9f1f5;font-size:10px;font-weight:700">−</text>'
+  /* chữ mã linh kiện nhỏ */
+  +'<text x="19" y="29" text-anchor="middle" style="fill:#9db0bc;font-size:5.6px;font-weight:700">KBJ</text>'
+  +'<text x="57" y="29" text-anchor="middle" style="fill:#9db0bc;font-size:5.6px;font-weight:700">25A</text>'
+  /* ký hiệu diode cầu nhỏ phía trên? giữ gọn sạch */
+  +'<path d="M10 32.5H66" stroke="#2f3f4c" stroke-width=".8"/>';
+ },
+ big:function(c,p){
+  return '<defs><linearGradient id="'+p+'bg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#101820"/><stop offset=".26" stop-color="#2c3e4f"/><stop offset=".55" stop-color="#16212c"/><stop offset="1" stop-color="#0a1017"/></linearGradient></defs>'
+  /* 2 chân snap-in mập phía dưới */
+  +'<rect x="26" y="61" width="4.6" height="10" rx="1" fill="#c7d5de"/><rect x="45.4" y="61" width="4.6" height="10" rx="1" fill="#c7d5de"/>'
+  /* đáy bo nhẹ */
+  +'<ellipse cx="38" cy="61" rx="23" ry="6.2" fill="#0d141b" stroke="#394d5e" stroke-width="1"/>'
+  /* thân tụ hóa lớn */
+  +'<path d="M15 15V61A23 6.2 0 0 0 61 61V15Z" fill="url(#'+p+'bg)" stroke="#486073" stroke-width="1.2"/>'
+  /* dải sọc cực âm (−) đặc trưng của tụ hóa */
+  +'<path d="M48 19.6V65.5Q54.5 64.2 57.5 62.2V17.4Q53.5 19 48 19.6Z" fill="#b7cad6" opacity=".92"/>'
+  +'<rect x="51.2" y="25" width="3.6" height="1.8" fill="#182532"/><rect x="51.2" y="38" width="3.6" height="1.8" fill="#182532"/><rect x="51.2" y="51" width="3.6" height="1.8" fill="#182532"/>'
+  /* chữ thông số tụ lọc DC */
+  +'<text x="31.5" y="36" text-anchor="middle" style="fill:#e9f1f5;font-size:8.6px;font-weight:700">450V</text>'
+  +'<text x="31.5" y="47" text-anchor="middle" style="fill:'+c+';font-size:7.6px;font-weight:700">470µF</text>'
+  +'<text x="31.5" y="56" text-anchor="middle" style="fill:#9db0bc;font-size:5.2px">105°C</text>'
+  /* nắp nhôm trên có rãnh xả áp chữ Y/K */
+  +'<ellipse cx="38" cy="15" rx="23" ry="7" fill="#1b2631" stroke="#486073" stroke-width="1"/>'
+  +'<ellipse cx="38" cy="15" rx="18" ry="5.1" fill="#9eb2bf" stroke="#c8d6e0" stroke-width=".9"/>'
+  +'<path d="M27 15H49M38 11.2V18.8" stroke="#4f6370" stroke-width="1" stroke-linecap="round"/>';
+ },
+ ipm:function(c,p){
+  var h='<defs><linearGradient id="'+p+'ip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3642"/><stop offset="1" stop-color="#141b22"/></linearGradient></defs>';
+  /* chân tín hiệu mảnh trên + chân công suất dày dưới */
+  for(var i=0;i<9;i++)h+='<rect x="'+(15+i*5.5)+'" y="11" width="2.2" height="12" rx=".4" fill="#c7d5de"/>';
+  for(var j=0;j<5;j++)h+='<rect x="'+(17+j*10.2)+'" y="51" width="3.8" height="14" rx=".6" fill="#dce7ee"/>';
+  /* thân IPM kèm tai bắt ốc 2 bên */
+  h+='<rect x="7" y="21" width="62" height="31" rx="3" fill="url(#'+p+'ip)" stroke="#536675" stroke-width="1.2"/>'
+  +'<rect x="7" y="21" width="62" height="3.2" rx="1" fill="'+c+'" opacity=".85"/>'
+  +'<circle cx="13" cy="37" r="3" fill="#0c1620" stroke="#7d92a0" stroke-width="1.1"/>'
+  +'<circle cx="63" cy="37" r="3" fill="#0c1620" stroke="#7d92a0" stroke-width="1.1"/>'
+  +'<text x="38" y="40.5" text-anchor="middle" style="fill:#e9f1f5;font-size:11px;font-weight:700;letter-spacing:.6px">IPM</text>'
+  +'<text x="38" y="48.5" text-anchor="middle" style="fill:#9db0bc;font-size:5px">P  U  V  W  N</text>';
+  return h;
+ },
+ cpu:function(c,p){
+  var h='<defs><linearGradient id="'+p+'cp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#29343f"/><stop offset="1" stop-color="#13191f"/></linearGradient></defs>';
+  for(var i=0;i<6;i++){
+   var o=22+i*5.8;
+   h+='<rect x="'+o+'" y="10" width="2.6" height="8" rx=".4" fill="#c7d5de"/>'
+   +'<rect x="'+o+'" y="56" width="2.6" height="8" rx=".4" fill="#c7d5de"/>'
+   +'<rect x="10" y="'+o+'" width="8" height="2.6" rx=".4" fill="#c7d5de"/>'
+   +'<rect x="56" y="'+o+'" width="8" height="2.6" rx=".4" fill="#c7d5de"/>';
+  }
+  h+='<rect x="17" y="17" width="40" height="40" rx="3" fill="url(#'+p+'cp)" stroke="#536675" stroke-width="1.2"/>'
+  +'<rect x="20" y="20" width="34" height="34" rx="2" fill="none" stroke="#31414f" stroke-width=".9"/>'
+  +'<circle cx="24" cy="24" r="2.2" fill="'+c+'"/>'
+  +'<text x="37" y="40.5" text-anchor="middle" style="fill:#e9f1f5;font-size:10px;font-weight:700;letter-spacing:.4px">CPU</text>'
+  +'<text x="37" y="48" text-anchor="middle" style="fill:#9db0bc;font-size:5px">MCU</text>';
+  return h;
+ }
+};
+function icons(list,c){
+ var n=list.length,gap=360/n,h='<svg viewBox="0 0 360 110" role="img" aria-label="Linh kiện">';
+ list.forEach(function(it,k){
+  var x=gap*k+gap/2-38,p="ic"+(++_icId);
+  h+='<g transform="translate('+x+' 6)">'+IC[it[0]](c,p)+'</g><text x="'+(x+38)+'" y="98" text-anchor="middle" style="fill:#e9f1f5;font-size:12px;font-weight:500">'+it[1]+'</text>';
+ });
+ return h+'</svg>';
+}
+function indoor(){
+ var h='<svg viewBox="0 0 340 152" role="img" aria-label="Dàn lạnh nhìn từ bên cạnh"><rect x="10" y="18" width="320" height="92" rx="16" '+ST+' stroke="'+G+'"/><path d="M30 28h130" stroke="'+G+'" stroke-dasharray="6 5"/>'+T(34,13,"Gió phòng đi vào")+'<path d="M45 48L150 86" stroke="#6fa8c8" stroke-width="9" stroke-dasharray="3 7" fill="none"/>'+T(34,102,"Dàn lạnh")+'<circle cx="230" cy="70" r="30" fill="none" stroke="'+G+'"/>'+fanG(230,70,28,I)+T(230,34,"Quạt lồng sóc",'text-anchor="middle"')+'<path d="M230 112v22M224 128l6 9 6-9" stroke="'+I+'" stroke-width="2" fill="none"/>'+T(244,140,"Gió lạnh ra")+mkr(1,84,38)+mkr(2,112,67);
+ return h+'</svg>';
+}
+function outdoor(){
+ var h='<svg viewBox="0 0 340 172" role="img" aria-label="Dàn nóng nhìn từ bên cạnh"><rect x="10" y="10" width="320" height="130" rx="12" '+ST+' stroke="'+G+'"/><rect x="16" y="16" width="30" height="118" fill="#16293a" stroke="#6fa8c8"/>';
+ for(var i=0;i<5;i++)h+='<path d="M'+(21+i*5)+' 16v118" stroke="#6fa8c8"/>';
+ h+=T(16,156,"Dàn ống đồng + lá thép (ngay sau lưng)")+'<circle cx="150" cy="70" r="42" fill="none" stroke="'+G+'"/>'+fanG(150,70,40,I)+T(150,28,"Quạt dàn nóng",'text-anchor="middle"')+'<rect x="238" y="84" width="62" height="50" rx="14" fill="#1b2c3b" stroke="'+M+'" stroke-width="2"/>'+T(269,114,"Máy nén",'text-anchor="middle" style="fill:#e9f1f5"')+'<path d="M269 84V52H304V30" stroke="'+M+'" stroke-width="4" fill="none"/>'+mkr(1,5,72)+mkr(2,31,44)+mkr(3,269,60);
+ return h+'</svg>';
+}
+function eev(){
+ var svg='<svg viewBox="0 0 360 196" role="img" aria-label="Cấu tạo mặt cắt van tiết lưu điện tử (EEV)">'
+ +'<defs><linearGradient id="eevCu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98b52"/><stop offset=".5" stop-color="#8c5a2c"/><stop offset="1" stop-color="#5d3a1b"/></linearGradient></defs>'
+ +T(180,14,"Van tiết lưu điện tử (EEV)",'text-anchor="middle" style="fill:'+I+';font-size:12px;font-weight:700"')
+ /* dây điều khiển 5 sợi từ bo dàn nóng */
+ +'<path d="M214 34H258" stroke="'+I+'" stroke-width="2" fill="none" stroke-dasharray="3 2"/>'
+ +T(262,37,"Tín hiệu từ bo dàn nóng",'style="fill:#9db0bc;font-size:8.5px"')
+ /* cuộn dây stator chụp ngoài (mô tơ bước) */
+ +'<rect x="142" y="23" width="76" height="34" rx="5" fill="#182a3a" stroke="'+I+'" stroke-width="1.8"/>'
+ +'<rect x="150" y="28" width="60" height="24" rx="3" fill="#0e1b26" stroke="#2d485d" stroke-width="1"/>'
+ +T(180,43,"Cuộn dây (stator)",'text-anchor="middle" style="fill:#e9f1f5;font-size:8.8px;font-weight:700"')
+ /* ống trụ inox kín khí chứa rotor nam châm */
+ +'<rect x="163" y="57" width="34" height="32" rx="2" fill="#2b3f4f" stroke="#7c96a8" stroke-width="1.2"/>'
+ +'<rect x="169" y="61" width="22" height="16" rx="1" fill="#466378"/>'
+ +T(203,72,"Trục vít &amp; rotor",'style="fill:#9db0bc;font-size:8.5px"')
+ /* thân van đồng bên dưới */
+ +'<path d="M12 118H132V89H228V118H348V154H228V166H132V154H12Z" fill="#12212e" stroke="url(#eevCu)" stroke-width="3"/>'
+ /* vách ngăn & lỗ tiết lưu ở giữa */
+ +'<rect x="154" y="119" width="16" height="14" fill="#8c5a2c"/><rect x="190" y="119" width="16" height="14" fill="#8c5a2c"/>'
+ +'<rect x="154" y="140" width="52" height="13" fill="#8c5a2c"/>'
+ +'<path d="M170 119L173 140H187L190 119Z" fill="#0a1119" opacity=".65"/>'
+ /* đầu vào (trước van): luôn lỏng áp cao, ấm, đầy ống */
+ +'<rect x="15" y="120" width="152" height="32" fill="#ff8a5c" opacity=".32"/>'
+ +'<path class="fl fa-in" d="M18 136H162" stroke="#ff9f6e" stroke-width="4" fill="none" stroke-linecap="round"/>'
+ /* đầu ra (sau van): chỉ khu vực này giãn nở thành lỏng + hơi lạnh */
+ +'<path class="fa-bg" d="M190 133L345 120V152L190 140Z" fill="#5cc8ff" opacity=".28"/>'
+ +'<path class="fl fa-out" d="M192 136H342" stroke="#9be7ff" stroke-width="3.5" fill="none" stroke-linecap="round"/>'
+ +'<path class="fl fa-out2" d="M196 130L340 125M196 142L340 147" stroke="#5cc8ff" stroke-width="1.6" fill="none" stroke-dasharray="4 6"/>'
+ /* kim van hình côn di chuyển lên/xuống */
+ +'<g class="nd"><rect x="176" y="75" width="8" height="42" rx="1" fill="#dceaf4" stroke="#7c96a8" stroke-width=".8"/><path d="M172 117H188L180 142Z" fill="#dceaf4" stroke="#7c96a8" stroke-width=".8"/></g>'
+ +T(180,104,"Kim van",'text-anchor="middle" style="fill:#e9f1f5;font-size:8.4px;font-weight:700"')
+ /* nhãn trước và sau van */
+ +T(16,110,"TRƯỚC VAN",'style="fill:#ff9f6e;font-size:8.8px;font-weight:700"')
+ +T(16,170,"Lỏng áp cao, ấm",'style="fill:#ff9f6e;font-size:9px"')
+ +T(16,182,"(trạng thái ổn định)",'style="fill:#9db0bc;font-size:8px"')
+ +T(344,110,"SAU VAN (giãn nở)",'text-anchor="end" style="fill:'+I+';font-size:8.8px;font-weight:700"')
+ +T(344,170,"Lỏng + hơi áp thấp, lạnh",'text-anchor="end" style="fill:'+I+';font-size:9px"')
+ +T(344,182,"(lưu lượng đổi theo độ mở)",'text-anchor="end" style="fill:#9db0bc;font-size:8px"')
+ +T(180,192,"Lỗ tiết lưu",'text-anchor="middle" style="fill:#d8a36c;font-size:8.5px"')
+ +'</svg>';
+ var d=anim(svg,"Chạy môi chất");
+ d.classList.add("run");
+ d.querySelector(".pp").textContent="❚❚ Dừng";
+ var sl=div("sl",'<label>Độ mở kim van: <b>50% (mở vừa)</b></label><input type="range" min="0" max="100" value="50" aria-label="Độ mở kim van">');
+ var nd=d.querySelector(".nd"),faIn=d.querySelector(".fa-in"),faOut=d.querySelector(".fa-out"),faOut2=d.querySelector(".fa-out2"),faBg=d.querySelector(".fa-bg"),b=sl.querySelector("b");
+ function set(v){
+  var o=v/100;
+  nd.setAttribute("transform","translate(0 "+(-o*24).toFixed(1)+")");
+  /* phía trước van: luôn đầy lỏng áp cao; chỉ dừng chảy khi đóng 0% */
+  faIn.setAttribute("opacity",v===0?".25":"1");
+  faIn.setAttribute("stroke-width","4");
+  /* phía sau van: thay đổi mạnh theo độ mở kim van */
+  faOut.setAttribute("stroke-width",(0.4+o*6.5).toFixed(1));
+  faOut.setAttribute("opacity",v===0?"0":"1");
+  faOut2.setAttribute("opacity",v<10?"0":(0.2+o*0.8).toFixed(2));
+  faBg.setAttribute("opacity",v===0?"0":(0.08+o*0.38).toFixed(2));
+  d.style.setProperty("--fd",(1.9-o*1.35).toFixed(2)+"s");
+  b.textContent=v===0?"0% (đóng kín)":v<35?v+"% (mở ít)":v<70?v+"% (mở vừa)":v+"% (mở nhiều)";
+ }
+ sl.querySelector("input").oninput=function(){set(+this.value)};set(50);
+ var w=div("stk");w.appendChild(d);w.appendChild(sl);
+ w.appendChild(capEl(["Phía trước van vẫn luôn là môi chất lỏng áp cao ổn định (chưa giãn nở).","Chỉ ngay sau khe kim van, môi chất mới giảm áp đột ngột thành hỗn hợp lỏng + hơi lạnh; nâng kim càng cao, lưu lượng sang dàn lạnh càng nhiều."]));
+ return w;
+}
+function fanBox(cx,cy,r){return '<rect x="50" y="8" width="240" height="134" rx="14" '+ST+' stroke="'+G+'"/><circle cx="'+cx+'" cy="'+cy+'" r="'+(r+6)+'" fill="none" stroke="'+G+'"/>'+fanG(cx,cy,r,I)+T(cx,20,"Cánh quạt",'text-anchor="middle"')+T(cx,138,"Motor quạt ở giữa",'text-anchor="middle"')}
+function fanI(){
+ var d=anim('<svg viewBox="0 0 340 150" role="img" aria-label="Quạt dàn nóng inverter">'+fanBox(170,76,48)+'</svg>',"Chạy quạt"),w=div("stk"),bt=div("bt","Tốc độ: ");
+ [["Chậm","2.4s"],["Vừa","1.1s"],["Nhanh",".45s"]].forEach(function(s,k){var b=document.createElement("button");b.textContent=s[0];if(k===1)b.className="on";b.onclick=function(){d.style.setProperty("--d",s[1]);bt.querySelectorAll("button").forEach(function(x){x.className=""});b.className="on"};bt.appendChild(b)});
+ d.style.setProperty("--d","1.1s");w.appendChild(d);w.appendChild(bt);return w;
+}
+var ART={
+ tpm:function(){var w=div("stk");w.appendChild(chart(C.tm));w.appendChild(chart(C.pm));return w},
+ tpi:function(){var w=div("stk");w.appendChild(chart(C.ti));w.appendChild(chart(C.pi));return w},
+ rm:function(){return chart(C.rm)},ri:function(){return chart(C.ri)},
+ em:function(){return chart(C.em)},ei:function(){return chart(C.ei)},
+ bm:function(){var w=div("");w.innerHTML=icons([["relay","Relay"],["cap","Tụ"]],M);return w},
+ bi:function(){var w=div("");w.innerHTML=icons([["bridge","Cầu diode"],["big","Tụ lọc lớn"],["ipm","IPM"],["cpu","Bộ xử lý"]],I);return w},
+ sm:function(){var w=div("stk");w.appendChild(anim(indoor(),"Chạy quạt"));w.appendChild(capEl(["Dàn lạnh nhìn từ bên cạnh","① Cảm biến nhiệt độ phòng: ở lối gió phòng đi vào","② Cảm biến nhiệt độ dàn lạnh: kẹp sát ống đồng của dàn lạnh"]));return w},
+ si:function(){var w=div("stk");w.appendChild(anim(indoor(),"Chạy quạt"));w.appendChild(capEl(["Dàn lạnh: có 2 cảm biến như máy Mono","① Nhiệt độ phòng ở lối gió vào, ② nhiệt độ dàn lạnh kẹp sát ống đồng"]));w.appendChild(anim(outdoor(),"Chạy quạt"));w.appendChild(capEl(["Dàn nóng nhìn từ bên cạnh: thêm 3 cảm biến","① Nhiệt độ ngoài trời: sát mặt sau dàn ống đồng lá thép","② Nhiệt độ dàn nóng: kẹp trên ống của dàn nóng","③ Nhiệt độ đầu đẩy máy nén: kẹp trên ống đẩy sát máy nén"]));return w},
+ cm:function(){var w=div("stk");w.appendChild(anim('<svg viewBox="0 0 340 140" role="img" aria-label="Ống mao dẫn"><path d="M10 70H70M250 70H330" stroke="#3d566a" stroke-width="12"/><path d="M70 70C85 20 115 20 130 70S175 120 190 70S235 20 250 70" fill="none" stroke="#8aa4b8" stroke-width="4"/>'+T(16,52,"Vào: môi chất lỏng")+T(324,52,"Ra: lạnh, áp thấp",'text-anchor="end"')+T(170,132,"Ống mao dẫn: ống đồng rất nhỏ, dài, uốn cuộn",'text-anchor="middle" style="fill:#e9f1f5"')+'<path class="fl" d="M12 70H68" stroke="#cfe9ff" stroke-width="3" fill="none"/><path class="fl" d="M70 70C85 20 115 20 130 70S175 120 190 70S235 20 250 70" stroke="#cfe9ff" stroke-width="1.5" fill="none"/><path class="fl" d="M252 70H328" stroke="#cfe9ff" stroke-width="3" fill="none"/></svg>',"Chạy môi chất"));w.appendChild(capEl(["Tiết diện cố định nên lưu lượng gas không đổi được"]));return w},
+ ev:eev,
+ fm:function(){var w=div("stk");w.appendChild(anim('<svg viewBox="0 0 340 150" role="img" aria-label="Quạt dàn nóng mono">'+fanBox(170,76,48)+'</svg>',"Chạy quạt"));w.appendChild(capEl(["Một tốc độ cố định, không chỉnh được"]));return w},
+ fi:fanI
+};
+function cyc(st){
+ var HOT="#ff8a5c",CLD="#5cc8ff",s=function(k){return st?' data-s="'+k+'"':''};
+ var pp=function(d,c,k){return '<g'+s(k)+'><path d="'+d+'" stroke="'+c+'" stroke-width="9" fill="none" opacity=".5"/><path class="fl cf" d="'+d+'" stroke="#fff" stroke-width="3.3" fill="none"/></g>'};
+ var bx=function(x,y,w,h,a,b,c,k,cl){return '<g'+s(k)+'><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="10" fill="#0f2330" stroke="'+c+'" stroke-width="2"/>'+T(x+w/2,y+27,a,'text-anchor="middle" style="fill:#e9f1f5;font-size:16px;font-weight:700"')+T(x+w/2,y+48,b,'text-anchor="middle" style="font-size:12px"'+(cl?' class="'+cl+'"':''))+'</g>'};
+ var lb=function(x,y,t,k,an){return '<g'+s(k)+'>'+T(x,y,t,'text-anchor="'+(an||"start")+'" style="font-size:13px;fill:#e9f1f5"')+'</g>'};
+ var ah=function(d,k){return '<g'+s(k)+'><path d="'+d+'" fill="#e9f1f5"/></g>'};
+ return '<svg viewBox="0 0 900 300" role="img" aria-label="Chu trình làm lạnh gồm máy nén, dàn nóng, van tiết lưu, dàn lạnh">'
+ +T(40,20,"NGOÀI TRỜI",'style="font-size:12px"')+T(680,20,"TRONG PHÒNG",'style="font-size:12px"')
+ +pp("M110 177V96",HOT,1)+pp("M240 62H500",HOT,2)+pp("M620 62H680",CLD,3)+pp("M780 96V215H148",CLD,4)
+ +ah("M104 150l6-12 6 12z",1)+ah("M360 56l12 6-12 6z",2)+ah("M644 56l12 6-12 6z",3)+ah("M470 209l-12 6 12 6z",4)
+ +bx(40,30,200,66,"Dàn nóng","ngưng tụ, thải nhiệt ra ngoài",HOT,2)+bx(500,38,120,56,"Van tiết lưu","giảm áp suất",G,3,"vsub")+bx(680,30,200,66,"Dàn lạnh","bay hơi, hút nhiệt trong phòng",CLD,4)
+ +'<g'+s(1)+'><circle cx="110" cy="215" r="38" fill="#16293a" stroke="'+M+'" stroke-width="2"/><g class="spin"><rect x="101" y="187" width="18" height="28" fill="#ff6b6b"/><rect x="101" y="215" width="18" height="28" fill="#6ba8ff"/></g></g>'
+ +lb(110,272,"Máy nén",1,"middle")+lb(110,290,"nén hơi, tăng áp suất",1,"middle")
+ +lb(126,140,"Hơi áp cao, nóng",1)+lb(370,50,"Lỏng áp cao",2,"middle")+lb(650,116,"Lỏng + hơi áp thấp, lạnh",3,"middle")+lb(470,204,"Hơi áp thấp, mát",4,"middle")
+ +'</svg>';
+}
+function wide(a){
+ var w=a.w,n=a.n,h="";
+ if(w==="what"){
+  var d=div("art");
+  d.innerHTML='<svg viewBox="0 0 700 150" role="img" aria-label="Công tắc bật tắt của Mono và núm tốc độ của Inverter"><rect x="95" y="46" width="120" height="56" rx="28" '+ST+' stroke="'+M+'"/><circle cx="187" cy="74" r="22" fill="'+M+'"/>'+T(155,126,"Mono: công tắc 2 nấc",'text-anchor="middle" style="fill:#e9f1f5;font-size:13px"')+T(155,30,"BẬT hoặc TẮT, không có mức giữa",'text-anchor="middle" style="font-size:12px"')+'<path d="M455 110A80 80 0 0 1 615 110" fill="none" stroke="#27394b" stroke-width="12"/><path d="M455 110A80 80 0 0 1 535 30" fill="none" stroke="'+I+'" stroke-width="12" opacity=".5"/><g id="nd"><path d="M535 110L535 44" stroke="#e9f1f5" stroke-width="4"/></g><circle cx="535" cy="110" r="8" fill="#e9f1f5"/>'+T(450,128,"Chậm")+T(620,128,"Nhanh",'text-anchor="end"')+T(535,148,"Inverter: núm tốc độ máy nén",'text-anchor="middle" style="fill:#e9f1f5;font-size:13px"')+'</svg><div class="sl"><label>Kéo để đổi tốc độ máy nén của Inverter</label><input type="range" min="0" max="100" value="50" aria-label="Tốc độ máy nén"></div>';
+  var nd=d.querySelector("#nd");d.querySelector("input").oninput=function(){nd.setAttribute("transform","rotate("+(this.value*1.8-90)+" 535 110)")};
+  return d;
+ }
+ if(w==="cycle"){var dc=div("art");dc.appendChild(anim(cyc(1),"Chạy môi chất"));return dc}
+ if(w==="cyc2"){
+  var d2=div("art"),an=anim(cyc(0),"Chạy môi chất");
+  an.classList.add("run");an.querySelector(".pp").textContent="❚❚ Dừng";
+  var svgEl=an.querySelector("svg");
+  svgEl.insertAdjacentHTML("afterbegin",'<rect id="cycBg" x="18" y="6" width="864" height="290" rx="12" fill="none" stroke="'+M+'" stroke-width="2" opacity=".45"/><text id="cycTag" x="450" y="22" text-anchor="middle" style="fill:'+M+';font-size:13px;font-weight:700"></text>');
+  var bt=div("bt","Loại máy: "),lvRow=div("bt",""),note=div("cap");
+  var vs=an.querySelector(".vsub"),vBox=svgEl.querySelector('rect[x="500"]'),cRing=svgEl.querySelector("circle"),cBg=svgEl.querySelector("#cycBg"),cTag=svgEl.querySelector("#cycTag"),bs=[];
+  var setLevel=function(spd,label,valveTxt,desc,stopped){
+   if(stopped){
+    an.classList.remove("run");an.querySelector(".pp").textContent="▶ Chạy môi chất";
+    an.querySelectorAll(".cf").forEach(function(p){p.setAttribute("opacity",".15");p.setAttribute("stroke-width","1.4")});
+   }else{
+    an.classList.add("run");an.querySelector(".pp").textContent="❚❚ Dừng";
+    an.style.setProperty("--fd",spd[0]);an.style.setProperty("--d",spd[1]);
+    an.querySelectorAll(".cf").forEach(function(p){p.setAttribute("opacity","1");p.setAttribute("stroke-width",spd[2])});
+   }
+   vs.textContent=valveTxt;
+   cTag.textContent=label;
+   note.innerHTML="<span>"+desc+"</span>";
+  };
+  var mkLv=function(items,clsOn){
+   lvRow.innerHTML=items.title;
+   items.list.forEach(function(it,idx){
+    var b=document.createElement("button");b.textContent=it.name;
+    b.onclick=function(){
+     lvRow.querySelectorAll("button").forEach(function(x){x.className=""});
+     b.className=it.cls||clsOn;
+     setLevel(it.spd,it.tag,it.valve,it.desc,it.stop);
+    };
+    lvRow.appendChild(b);
+    if(idx===items.def)b.onclick();
+   });
+  };
+  var mode=function(inv){
+   bs[0].className=inv?"":"m-on";bs[1].className=inv?"on":"";
+   cBg.setAttribute("stroke",inv?I:M);
+   cTag.setAttribute("style","fill:"+(inv?I:M)+";font-size:13px;font-weight:700");
+   cRing.setAttribute("stroke",inv?I:M);
+   if(vBox)vBox.setAttribute("stroke",inv?I:M);
+   if(!inv){
+    mkLv({
+     title:"Trạng thái máy nén Mono: ",def:1,
+     list:[
+      {name:"TẮT (ngắt hẳn)",cls:"off-on",stop:1,spd:["1s","1s","1.5"],valve:"ống mao dẫn (đã dừng)",tag:"MONO · ĐANG TẮT (0%) — Đủ lạnh, ngắt cả chu trình",desc:"Mono khi đủ lạnh: máy nén ngắt hoàn toàn, môi chất ngừng chảy, tiết diện ống mao dẫn cố định."},
+      {name:"BẬT (hết công suất)",cls:"m-on",spd:[".42s",".5s","4.6"],valve:"ống mao dẫn (cố định)",tag:"MONO · BẬT 100% — Chạy hết công suất, lưu lượng cố định",desc:"Mono khi chạy: chỉ có một mức hết công suất, ống mao dẫn không thay đổi được lưu lượng gas."}
+     ]
+    },"m-on");
+   }else{
+    mkLv({
+     title:"Mức tốc độ máy nén Inverter: ",def:1,
+     list:[
+      {name:"Thấp",spd:["1.7s","2.1s","1.6"],valve:"EEV: mở ít",tag:"INVERTER · MỨC THẤP — Chạy êm, duy trì nhiệt độ",desc:"Phòng đã đủ mát: máy nén giảm xuống tốc độ thấp, van điện tử (EEV) khép nhỏ, tiết kiệm điện."},
+      {name:"Trung",spd:[".95s","1.1s","3.0"],valve:"EEV: mở vừa",tag:"INVERTER · MỨC TRUNG — Ổn định theo tải nhiệt",desc:"Tải nhiệt trung bình: máy nén quay vừa phải, van điện tử (EEV) mở vừa để cân bằng độ lạnh."},
+      {name:"Cao",spd:[".34s",".4s","4.8"],valve:"EEV: mở nhiều",tag:"INVERTER · MỨC CAO — Làm lạnh nhanh",desc:"Vừa bật máy khi phòng nóng: máy nén tăng tốc mạnh, van điện tử (EEV) mở lớn đưa nhiều gas lạnh vào dàn."}
+     ]
+    },"on");
+   }
+  };
+  ["Mono","Inverter"].forEach(function(n,k){var b=document.createElement("button");b.textContent=n;b.onclick=function(){mode(k)};bs.push(b);bt.appendChild(b)});
+  d2.appendChild(an);d2.appendChild(bt);d2.appendChild(lvRow);d2.appendChild(note);mode(0);return d2;
+ }
+ if(w==="blocks"){
+  var bk=function(x,y,ww,hh,t,sub,c,k){
+   var mid=sub?y+hh/2-1:y+hh/2+5;
+   return '<g data-s="'+k+'"><rect x="'+x+'" y="'+y+'" width="'+ww+'" height="'+hh+'" rx="8" fill="#0f2330" stroke="'+c+'" stroke-width="2"/>'
+   +T(x+ww/2,mid,t,'text-anchor="middle" style="fill:#e9f1f5;font-size:13px;font-weight:700"')
+   +(sub?T(x+ww/2,y+hh/2+15,sub,'text-anchor="middle" style="fill:#9db0bc;font-size:10px"'):'')+'</g>';
+  };
+  var ar=function(x1,x2,y,c,k){return '<g data-s="'+k+'"><path d="M'+x1+' '+y+'H'+x2+'M'+(x2-7)+' '+(y-4.5)+'L'+x2+' '+y+'L'+(x2-7)+' '+(y+4.5)+'" stroke="'+c+'" stroke-width="2.2" fill="none"/></g>'};
+  var ar2=function(x1,x2,y,c,k){return '<g data-s="'+k+'"><path d="M'+x1+' '+y+'H'+x2+'M'+(x1+7)+' '+(y-4.5)+'L'+x1+' '+y+'L'+(x1+7)+' '+(y+4.5)+'M'+(x2-7)+' '+(y-4.5)+'L'+x2+' '+y+'L'+(x2-7)+' '+(y+4.5)+'" stroke="'+c+'" stroke-width="2.2" fill="none"/></g>'};
+  h='<svg viewBox="0 0 920 356" role="img" aria-label="Sơ đồ khối mạch điện máy Mono và máy Inverter">';
+  /* MONO */
+  h+='<g data-s="1">'+T(18,22,"MONO (cấp nguồn đóng/ngắt trực tiếp)",'style="fill:'+M+';font-size:14px;font-weight:700"')
+  +'<path d="M352 108V88M347 95L352 88L357 95" stroke="'+M+'" stroke-width="2.2" fill="none"/>'
+  +'<path d="M100 130H224M107 125L100 130L107 135" stroke="#9db0bc" stroke-width="1.8" fill="none" stroke-dasharray="4 3"/>'
+  +T(162,124,"nhiệt độ phòng",'text-anchor="middle" style="fill:#9db0bc;font-size:10px"')
+  +'<path d="M590 130H710V86" stroke="'+M+'" stroke-width="1.8" fill="none" stroke-dasharray="4 3"/>'
+  +T(650,124,"ngắt khi quá nhiệt",'text-anchor="middle" style="fill:#9db0bc;font-size:10px"')+'</g>';
+  [[18,"Nguồn AC 220V","qua CB bảo vệ"],[244,"Relay / Contactor","(contactor ở máy lớn)"],[470,"Tụ chạy","(+ tụ đề tùy dòng)"],[696,"Máy nén 1 pha","50 Hz cố định"]].forEach(function(b,k){
+   h+=bk(b[0],34,200,52,b[1],b[2],M,1);
+   if(k<3)h+=ar(b[0]+202,b[0]+242,60,M,1);
+  });
+  h+=bk(226,108,252,42,"Bo điều khiển dàn lạnh","đóng/ngắt nguồn cho dàn nóng",M,1);
+  h+=bk(18,112,80,36,"Cảm biến","",M,1);
+  h+=bk(494,112,96,36,"OLP bảo vệ","",M,1);
+  /* Đường ngăn */
+  h+='<line x1="18" y1="168" x2="902" y2="168" stroke="#27394b" stroke-width="1.2" stroke-dasharray="5 5"/>';
+  /* INVERTER */
+  h+='<g data-s="2">'+T(18,192,"INVERTER (biến đổi AC → DC → AC 3 pha đổi tần số)",'style="fill:'+I+';font-size:14px;font-weight:700"')+'</g>';
+  [[18,"AC 220V","qua CB bảo vệ"],[164,"Lọc nhiễu EMI","(+ cầu chì)"],[310,"Cầu diode","chỉnh lưu AC→DC"],[456,"Tụ lọc DC 300V","(+ cuộn kháng/PFC)"],[602,"IPM","6 transistor công suất"],[748,"Máy nén 3 pha","BLDC / PM"]].forEach(function(b,k){
+   h+=bk(b[0],206,130,52,b[1],b[2],I,2);
+   if(k<5)h+=ar(b[0]+132,b[0]+162,232,I,2);
+  });
+  /* Hai bộ xử lý & đường tín hiệu rõ ràng, không chồng chữ */
+  h+=bk(18,292,220,46,"Bộ xử lý dàn lạnh","nhận cảm biến, remote",I,2)
+  +bk(340,292,220,46,"Bộ xử lý dàn nóng","tính tần số, điều khiển van EEV",I,2)
+  +ar2(240,338,315,I,2)
+  +'<g data-s="2">'+T(289,306,"Dây số 3",'text-anchor="middle" style="fill:'+I+';font-size:11px;font-weight:700"')+T(289,332,"(2 chiều)",'text-anchor="middle" style="fill:#9db0bc;font-size:10px"')
+  +'<path d="M562 315H667V260M662 267L667 260L672 267" stroke="'+I+'" stroke-width="2.2" fill="none"/>'
+  +T(615,305,"6 xung PWM",'text-anchor="middle" style="fill:'+I+';font-size:10.5px;font-weight:700"')
+  +T(615,331,"kích mở IPM",'text-anchor="middle" style="fill:#9db0bc;font-size:10px"')+'</g>';
+  var db=div("art");db.innerHTML=h+'</svg>';return db;
+ }
+ if(w==="cap300"){
+  var tx=function(x,y,t,k,at,c,sz,bd){return '<g '+at+'="'+k+'">'+T(x,y,t,'text-anchor="'+(bd||"start")+'" style="fill:'+(c||"#e9f1f5")+';font-size:'+(sz||17)+'px;font-weight:'+(c?700:400)+'"')+'</g>'};
+  h='<svg viewBox="0 0 900 270" role="img" aria-label="Xả tụ lọc DC trước khi sửa bo mạch Inverter">'+T(20,26,"⚠ Nguy hiểm: điện áp DC cao",'style="fill:#ff6b6b;font-size:16px;font-weight:700"')
+  +'<rect x="70" y="50" width="110" height="140" rx="14" fill="#1b2c3b" stroke="'+M+'" stroke-width="2"/><rect x="70" y="50" width="110" height="26" rx="14" fill="#2a3f52"/>'+T(125,69,"+",'text-anchor="middle" style="fill:#e9f1f5;font-size:18px;font-weight:700"')+'<path d="M100 190v28M150 190v28" stroke="'+M+'" stroke-width="3"/>'
+  +tx(125,138,"≈ 300 V",1,"data-only","#ff6b6b",26,"middle")+tx(125,138,"đang xả…",2,"data-only",M,22,"middle")+tx(125,138,"≈ 0 V",3,"data-s","#5be28a",26,"middle")
+  +T(125,246,"Tụ lọc DC trên bo dàn nóng",'text-anchor="middle" style="font-size:13px"');
+  [["Bước 1: ngắt nguồn (CB) và chờ vài phút.","Tụ lọc vẫn còn giữ điện áp DC khoảng 300 V."],["Bước 2: xả tụ lọc DC (hai đầu P và N) qua điện trở xả","hoặc bóng đèn xả. Không chập bằng tua vít."],["Bước 3: đo lại P–N bằng đồng hồ, về gần 0 V","rồi mới chạm vào bo mạch."],["Bước 4: đeo vòng chống tĩnh điện khi cầm bo,","không cắm hoặc rút giắc khi còn điện."]].forEach(function(l,k){
+   h+='<g data-s="'+(k+1)+'">'+T(260,70+k*54,l[0],'style="fill:#e9f1f5;font-size:17px;font-weight:700"')+T(260,92+k*54,l[1],'style="fill:#e9f1f5;font-size:17px"')+'</g>'});
+  var dq=div("art");dq.innerHTML=h+'</svg>';return dq;
+ }
+ if(w==="ipm"){
+  var xs=[[170,"U"],[300,"V"],[430,"W"]],dg=function(x,y0,c,sw){return '<path d="M'+(x-14)+' '+(y0+36)+'L'+(x+14)+' '+(y0+36)+'L'+x+' '+y0+'ZM'+(x-14)+' '+y0+'H'+(x+14)+'" stroke="'+c+'" stroke-width="'+sw+'" fill="none"/>'};
+  var pr=function(x,y,c,t){return '<circle cx="'+x+'" cy="'+y+'" r="8" fill="'+c+'" stroke="#fff" stroke-width="2"/>'+T(x,y-14,t,'text-anchor="middle" style="font-size:13px;fill:#e9f1f5"')};
+  h='<svg viewBox="0 0 900 310" role="img" aria-label="Kiểm tra IPM bằng thang đo diode">'+'<path d="M100 30H520M100 270H520" stroke="'+G+'" stroke-width="3"/>'+T(530,35,"P",'style="fill:#e9f1f5;font-size:16px;font-weight:700"')+T(530,275,"N",'style="fill:#e9f1f5;font-size:16px;font-weight:700"');
+  xs.forEach(function(c){var x=c[0];h+='<path d="M'+x+' 30V76M'+x+' 112V196M'+x+' 232V270M'+x+' 150h34" stroke="#46606f" stroke-width="2" fill="none"/><circle cx="'+x+'" cy="150" r="3" fill="'+G+'"/>'+dg(x,76,G,2.5)+dg(x,196,G,2.5)+T(x+46,155,c[1],'style="fill:#e9f1f5;font-size:16px;font-weight:700"')});
+  var hl=function(a,b){return xs.map(function(c){return (a?dg(c[0],76,I,4.5):'')+(b?dg(c[0],196,I,4.5):'')}).join("")};
+  h+='<g data-only="1">'+hl(1,0)+pr(100,30,"#111","que đen")+pr(204,150,"#ff4d4d","que đỏ")+'</g><g data-only="2">'+hl(0,1)+pr(100,270,"#ff4d4d","que đỏ")+pr(204,150,"#111","que đen")+'</g><g data-only="3">'+hl(1,1)+'</g>';
+  [["Thang đo diode, đo khi đã tắt nguồn.","Que đen vào P, que đỏ vào U, V, W:","dẫn một chiều, khoảng 0,3–0,6 V.","Đảo que: OL (không dẫn)."],["Thang đo diode, đo khi đã tắt nguồn.","Que đỏ vào N, que đen vào U, V, W:","dẫn một chiều, khoảng 0,3–0,6 V.","Đảo que: OL (không dẫn)."],["So sánh 3 pha U, V, W: phải giống","nhau. Chạm (0 V) hoặc hở cả hai","chiều (OL) nghĩa là IPM hỏng.","Đo 3 cuộn máy nén U–V, V–W, W–U:","điện trở bằng nhau, và cách điện","với vỏ máy nén."]].forEach(function(ls,k){
+   h+='<g data-only="'+(k+1)+'">'+ls.map(function(t,i){return T(590,70+i*26,t,'style="fill:#e9f1f5;font-size:15px'+(i===0&&k<2?';font-weight:700':'')+'"')}).join("")+'</g>'});
+  h+=T(590,280,"Giá trị tham khảo, xem tài liệu của hãng.",'style="font-size:12px"')+'</svg>';
+  var di=div("art");di.innerHTML=h;return di;
+ }
+ 
+if(w==="def"){
+  var wrap=div("inv-page");
+  /* Phần 1: Định nghĩa ngắn gọn, dễ đọc khi thuyết trình */
+  var hero=div("inv-hero",
+   '<p class="lead"><b>Inverter (công nghệ biến tần)</b> hiểu đơn giản là công nghệ <b>tự điều chỉnh tần số dòng điện</b> để thay đổi tốc độ quay của máy nén cho vừa với độ nóng trong phòng.</p>'
+   +'<p>Khác với máy thường (<b>Mono</b>) chỉ biết <b>BẬT hết công suất</b> rồi <b>TẮT hẳn</b>, máy Inverter giống như có “bàn đạp ga” để tăng tốc lúc mới bật và chạy rì rì êm ái khi phòng đã mát.</p>'
+  );
+  wrap.appendChild(hero);
+
+  /* Phần 2: Hoạt ảnh 2D so sánh chiếc xe (Mono giật cục vs Inverter mượt mà) */
+  var carCard=div("art");
+  carCard.appendChild(div("inv-sec-t","<span>1</span>Hình dung bằng ví dụ chiếc xe trên đường"));
+  var carSvg='<svg viewBox="0 0 640 162" role="img" aria-label="So sánh xe Mono dừng chạy giật cục và xe Inverter chạy đều">'
+   /* Làn 1: Mono */
+   +T(16,24,"MÁY MONO — Chỉ có 2 chế độ: Hết ga hoặc Phanh đứng",'style="fill:'+M+';font-size:12px;font-weight:700"')
+   +'<rect x="16" y="34" width="608" height="36" rx="8" fill="#0e1b26" stroke="#ffb45444" stroke-width="1.5"/>'
+   +'<line x1="28" y1="52" x2="612" y2="52" stroke="#ffb45444" stroke-width="2" stroke-dasharray="10 10"/>'
+   +'<g class="car-m"><rect x="28" y="40" width="54" height="24" rx="6" fill="'+M+'"/><rect x="52" y="43" width="22" height="10" rx="3" fill="#2b1900" opacity=".6"/><circle cx="40" cy="64" r="5" fill="#e9f1f5"/><circle cx="70" cy="64" r="5" fill="#e9f1f5"/></g>'
+   /* Làn 2: Inverter */
+   +T(16,96,"MÁY INVERTER — Có chân ga: tăng tốc nhanh, giữ đều tốc độ",'style="fill:'+I+';font-size:12px;font-weight:700"')
+   +'<rect x="16" y="106" width="608" height="36" rx="8" fill="#0e1b26" stroke="#4fd1e044" stroke-width="1.5"/>'
+   +'<line x1="28" y1="124" x2="612" y2="124" stroke="#4fd1e044" stroke-width="2" stroke-dasharray="10 10"/>'
+   +'<g class="car-i"><rect x="28" y="112" width="54" height="24" rx="6" fill="'+I+'"/><rect x="52" y="115" width="22" height="10" rx="3" fill="#06222a" opacity=".6"/><circle cx="40" cy="136" r="5" fill="#e9f1f5"/><circle cx="70" cy="136" r="5" fill="#e9f1f5"/></g>'
+   +T(320,157,"Cùng tới đích (độ mát cài đặt), nhưng xe Inverter đi êm hơn và đỡ hao năng lượng hơn hẳn.",'text-anchor="middle" style="fill:#9db0bc;font-size:10.5px"')
+   +'</svg>';
+  var carAnim=anim(carSvg,"Chạy thử 2 xe");
+  carAnim.classList.add("run");carAnim.querySelector(".pp").textContent="❚❚ Dừng";
+  carCard.appendChild(carAnim);
+  wrap.appendChild(carCard);
+
+  /* Phần 3: Sơ đồ 4 bước biến đổi điện dễ hiểu */
+  var flowCard=div("art");
+  flowCard.appendChild(div("inv-sec-t","<span>2</span>Vì sao Inverter đổi được tốc độ máy nén?"));
+  var fh='<svg viewBox="0 0 900 132" role="img" aria-label="4 bước biến tần trong máy lạnh Inverter">';
+  [
+   ["1. AC 220V","Nguồn điện lưới","50 Hz cố định",M],
+   ["2. Chỉnh lưu","Cầu diode + tụ lọc","thành DC ~300V",M],
+   ["3. Biến tần IPM","Cắt xung tạo AC 3 pha","đổi được tần số",I],
+   ["4. Máy nén","Nhận tần số mới","quay chậm hoặc nhanh",I]
+  ].forEach(function(b,k){
+   var x=16+k*228;
+   fh+='<rect x="'+x+'" y="14" width="184" height="74" rx="10" fill="#0f2330" stroke="'+b[3]+'" stroke-width="2"/>'
+    +T(x+92,40,b[0],'text-anchor="middle" style="fill:#e9f1f5;font-size:14px;font-weight:700"')
+    +T(x+92,60,b[1],'text-anchor="middle" style="fill:#9db0bc;font-size:11.5px"')
+    +T(x+92,76,b[2],'text-anchor="middle" style="fill:'+b[3]+';font-size:11px;font-weight:700"');
+   if(k<3)fh+='<path d="M'+(x+188)+' 51H'+(x+224)+'M'+(x+216)+' 45l8 6-8 6" stroke="'+I+'" stroke-width="2.6" fill="none"/>';
+  });
+  fh+=T(450,118,"Hiểu ngắn gọn: điện lưới cố định 50 Hz nên phải chuyển sang DC rồi tạo lại AC có tần số linh hoạt để điều khiển máy nén.",'text-anchor="middle" style="fill:#e9f1f5;font-size:13px"')+'</svg>';
+  flowCard.insertAdjacentHTML("beforeend",fh);
+  wrap.appendChild(flowCard);
+
+  /* Phần 4: Mô phỏng tương tác 3 mức tần số (Thấp / Trung / Cao) */
+  var simCard=div("art");
+  simCard.appendChild(div("inv-sec-t","<span>3</span>Bấm thử 3 mức tần số để xem sóng điện &amp; rotor máy nén"));
+  var waveSvg='<svg viewBox="0 0 640 128" role="img" aria-label="Sóng điện xoay chiều và rotor quay theo tần số">'
+   /* rotor bên trái */
+   +'<circle cx="84" cy="62" r="44" fill="#0f2330" stroke="'+I+'" stroke-width="2"/>'
+   +'<g class="spin"><rect x="69" y="25" width="30" height="37" rx="3" fill="#ff6b6b"/><rect x="69" y="62" width="30" height="37" rx="3" fill="#5cc8ff"/>'
+   +T(84,48,"N",'text-anchor="middle" style="fill:#fff;font-size:12px;font-weight:700"')+T(84,86,"S",'text-anchor="middle" style="fill:#fff;font-size:12px;font-weight:700"')+'</g>'
+   +T(84,121,"Rotor máy nén",'text-anchor="middle" style="fill:#9db0bc;font-size:10.5px"')
+   /* sóng sine bên phải */
+   +'<rect x="160" y="16" width="464" height="92" rx="10" fill="#0e1b26" stroke="#27394b"/>'
+   +'<line x1="176" y1="69" x2="608" y2="69" stroke="#27394b" stroke-width="1.5" stroke-dasharray="4 4"/>'
+   +'<path id="wvP" class="fl" d="" fill="none" stroke="'+I+'" stroke-width="3.2" stroke-linecap="round"/>'
+   +T(176,30,"Sóng điện cấp cho máy nén",'style="fill:#9db0bc;font-size:10.5px"')
+   +'<text id="wvLb" x="608" y="30" text-anchor="end" style="fill:'+I+';font-size:11px;font-weight:700">Tần số vừa</text>'
+   +T(392,122,"Sóng càng dày (tần số càng cao) → rotor quay càng nhanh → hút gas làm lạnh càng mạnh",'text-anchor="middle" style="fill:#9db0bc;font-size:10px"')
+   +'</svg>';
+  var simAnim=anim(waveSvg,"Chạy mô phỏng");
+  simAnim.classList.add("run");simAnim.querySelector(".pp").textContent="❚❚ Dừng";
+  var wvP=simAnim.querySelector("#wvP"),wvLb=simAnim.querySelector("#wvLb");
+  var lvBt=div("bt","Chọn mức tải phòng: "),lvTxt=div("inv-note","");
+  function drawWave(cycles,dur,fd,label,desc){
+   var d="";
+   for(var i=0;i<=120;i++){
+    var x=176+i/120*432;
+    var y=69-Math.sin(i/120*cycles*2*PI)*23;
+    d+=(i?"L":"M")+x.toFixed(1)+" "+y.toFixed(1);
+   }
+   wvP.setAttribute("d",d);
+   simAnim.style.setProperty("--d",dur);
+   simAnim.style.setProperty("--fd",fd);
+   wvLb.textContent=label;
+   lvTxt.innerHTML="<b>Tình huống thực tế:</b> "+desc;
+  }
+  [
+   {name:"Thấp",c:2,d:"2.2s",fd:"1.6s",lb:"Tần số thấp (duy trì)",desc:"Phòng đã mát đúng nhiệt độ cài đặt → máy nén quay chậm để giữ lạnh nhẹ nhàng, rất êm và đỡ tốn điện."},
+   {name:"Trung",c:4,d:"1.05s",fd:".85s",lb:"Tần số trung bình (ổn định)",desc:"Trong phòng có thêm người hoặc ngoài trời nắng hơn → máy nén tăng tốc vừa phải để bù nhiệt."},
+   {name:"Cao",c:8,d:".42s",fd:".38s",lb:"Tần số cao (làm lạnh nhanh)",desc:"Vừa mới bật máy khi phòng còn nóng → máy nén quay hết tốc độ để hạ nhiệt phòng thật nhanh."}
+  ].forEach(function(it,k){
+   var b=document.createElement("button");b.textContent=it.name;
+   b.onclick=function(){
+    lvBt.querySelectorAll("button").forEach(function(x){x.className=""});
+    b.className="on";
+    drawWave(it.c,it.d,it.fd,it.lb,it.desc);
+   };
+   lvBt.appendChild(b);
+   if(k===1)b.onclick();
+  });
+  simCard.appendChild(simAnim);
+  simCard.appendChild(lvBt);
+  simCard.appendChild(lvTxt);
+  wrap.appendChild(simCard);
+
+  /* Phần 5: 3 giai đoạn hoạt động dễ đọc khi thuyết trình */
+  var stageCard=div("art");
+  stageCard.appendChild(div("inv-sec-t","<span>4</span>Tóm tắt 3 giai đoạn khi bật máy lạnh Inverter"));
+  stageCard.appendChild(div("inv-grid3",
+   '<div class="inv-step"><span class="tag">Bước 1 · Khởi động mềm</span><h4>Tăng tốc từ từ</h4><p>Dòng điện không vọt mạnh như máy Mono nên không gây chớp đèn hay nhảy CB trong nhà.</p></div>'
+   +'<div class="inv-step"><span class="tag">Bước 2 · Làm lạnh nhanh</span><h4>Chạy tần số cao</h4><p>Đẩy công suất lớn để đưa căn phòng nóng về đúng nhiệt độ bạn cài đặt nhanh nhất có thể.</p></div>'
+   +'<div class="inv-step"><span class="tag">Bước 3 · Duy trì ổn định</span><h4>Hạ tốc chạy êm</h4><p>Không ngắt hẳn máy nén mà giảm tốc xuống thấp, giữ nhiệt độ đều đều và tiết kiệm điện khi dùng lâu.</p></div>'
+  ));
+  wrap.appendChild(stageCard);
+
+  /* Phần 6: Điểm mạnh & câu chuyển ý */
+  wrap.appendChild(div("chips",'<span>Làm lạnh nhanh</span><span>Nhiệt độ ổn định</span><span>Tiết kiệm điện</span><span>Chạy êm</span><span>Khởi động mềm</span><p>Ngoài điều hòa, công nghệ Inverter còn có mặt trong tủ lạnh, máy giặt, quạt điện và máy bơm nước.</p>'));
+  wrap.appendChild(div("inv-next","<b>Gợi ý chuyển sang slide tiếp theo:</b> “Sau khi hiểu nguyên lý biến tần là thay đổi tốc độ máy nén, bây giờ mình cùng xem 4 bộ phận cơ bản tạo nên chu trình làm lạnh bên trong máy điều hòa nhé.”"));
+  return wrap;
+ }
+ if(w==="sens"){
+  var sd=div("art"),t=function(x,y,s,an,c){return T(x,y,s,'text-anchor="'+(an||"start")+'" style="font-size:15px;fill:'+(c||"#9db0bc")+'"')};
+  var cp=function(x1,y1,x2,y2,n){var dx=x2-x1,dy=y2-y1,l=Math.sqrt(dx*dx+dy*dy),px=-dy/l,py=dx/l,p="M"+x1+" "+y1;for(var i=1;i<=n;i++){p+="L"+(x1+dx*i/n+px*(i%2?7:-7)).toFixed(1)+" "+(y1+dy*i/n+py*(i%2?7:-7)).toFixed(1)}return '<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="#6fa8c8" stroke-width="14" stroke-dasharray="2 4" opacity=".55" fill="none"/><path d="'+p+'" stroke="#d98c4a" stroke-width="3" fill="none" stroke-linejoin="round"/>'};
+  var cage=function(cx,cy,r){var q='<g class="spin"><circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+G+'"/>';for(var a=0;a<360;a+=20){var b=a*PI/180,c2=(a+16)*PI/180;q+='<line x1="'+(cx+r*.62*cos(b)).toFixed(1)+'" y1="'+(cy+r*.62*sin(b)).toFixed(1)+'" x2="'+(cx+r*cos(c2)).toFixed(1)+'" y2="'+(cy+r*sin(c2)).toFixed(1)+'" stroke="'+I+'" stroke-width="3"/>'}return q+'<circle cx="'+cx+'" cy="'+cy+'" r="'+(r*.62)+'" fill="none" stroke="'+G+'"/></g>'};
+  var mk2=function(n,x,y,ring){return (ring?'<circle cx="'+x+'" cy="'+y+'" r="13" fill="none" stroke="'+I+'" stroke-width="2.5"/>':'')+mkr(n,x,y)};
+  var sp=function(a,b,y,n){var q="M"+a+" "+y+"H"+b;for(var k=1;k<n;k++)q+=(k%2?"a6 6 0 0 1 0 12H"+a:"a6 6 0 0 0 0 12H"+b);return q};
+  var finsI="",finsO="";for(var fx=72;fx<=250;fx+=6)finsI+="M"+fx+" 70V142";for(var fy=535;fy<=783;fy+=8)finsO+="M"+fy+" 72V218";
+  h='<svg viewBox="0 0 960 320" role="img" aria-label="Dàn lạnh trong phòng và dàn nóng ngoài trời nối bằng ống đồng xuyên tường">'
+  +'<rect x="430" y="30" width="20" height="250" fill="#2a3a47" stroke="#46606f"/>'+t(440,24,"Tường","middle")
+  +'<rect x="40" y="50" width="360" height="120" rx="22" fill="#0f2330" stroke="'+G+'" stroke-width="2"/><path d="M60 62H230" stroke="'+G+'" stroke-width="2" stroke-dasharray="7 5"/>'
+  +[90,140,190].map(function(x){return '<path d="M'+x+' 30v22M'+(x-5)+' 44l5 8 5-8" stroke="'+I+'" stroke-width="2.5" fill="none"/>'}).join("")+t(60,22,"Gió phòng đi vào")
+  +'<rect x="66" y="70" width="188" height="72" fill="#16293a" stroke="#6fa8c8"/><path d="'+finsI+'" stroke="#6fa8c8" stroke-width="1" opacity=".4"/><path d="'+sp(70,250,76,6)+'" stroke="#d98c4a" stroke-width="3.5" fill="none"/>'+t(70,160,"Dàn lạnh (ống đồng, lá nhôm)")
+  +cage(320,118,38)+t(320,68,"Quạt lồng sóc","middle")
+  +'<path d="M270 170L345 188" stroke="'+G+'" stroke-width="4"/>'+t(200,218,"Gió lạnh ra")
+  +'<rect x="520" y="60" width="390" height="170" rx="14" fill="#0f2330" stroke="'+G+'" stroke-width="2"/><rect x="530" y="72" width="256" height="146" fill="#16293a" stroke="#6fa8c8"/><mask id="nm"><rect width="960" height="320" fill="#fff"/><circle cx="690" cy="140" r="68" fill="#000"/><rect x="800" y="150" width="70" height="76" rx="22" fill="#000"/></mask><g mask="url(#nm)"><path d="'+finsO+'" stroke="#6fa8c8" stroke-width="1" opacity=".4"/><path d="'+sp(538,778,78,12)+'" stroke="#d98c4a" stroke-width="3" fill="none"/></g><rect x="800" y="150" width="70" height="76" rx="22" fill="#1b2c3b" stroke="'+M+'" stroke-width="2"/>'+t(535,50,"Dàn nóng: ống đồng + lá thép")
+  +'<path d="M70 136H62V236Q62 246 74 246H538V212" stroke="#d98c4a" stroke-width="4" fill="none"/><path d="M70 76H54V246Q54 256 66 256H820V228" stroke="#d98c4a" stroke-width="6" fill="none"/>'+t(440,292,"Ống đồng nối 2 dàn (đi xuyên tường)","middle")
+  +'<path d="M835 150V68H538V78" stroke="#d98c4a" stroke-width="4" fill="none"/>'+t(835,54,"Ống đẩy","middle")
+  +'<circle cx="690" cy="140" r="66" fill="none" stroke="'+G+'"/><circle cx="690" cy="140" r="44" fill="none" stroke="#27394b"/>'+fanG(690,140,58,I)+t(690,222,"Quạt dàn nóng","middle")
+  +T(835,192,"Máy nén",'text-anchor="middle" style="font-size:15px;fill:#e9f1f5;paint-order:stroke;stroke:#1b2c3b;stroke-width:5px"')
+  +mk2(1,100,72)+mk2(2,150,100)+mk2(3,522,150,1)+mk2(4,567,186,1)+mk2(5,835,108,1)
+  +'<g class="wind" fill="none" stroke="'+I+'" stroke-width="2.5">'+["M100 34V148C100 162,230 166,282 140","M150 34V148C150 160,235 160,284 126","M200 34V148C200 158,240 154,284 112","M306 150C310 180,318 210,326 236","M324 154C328 184,336 212,348 238","M342 150C348 180,360 210,376 236"].map(function(d){return '<path class="fl" d="'+d+'"/>'}).join("")+'<path d="M319 228l7 10 7-10M341 229l7 10 7-10M369 227l7 10 7-10"/>'+[96,120,184,208].map(function(y){return '<path class="fl" d="M458 '+y+'H516"/><path d="M509 '+(y-5)+'l8 5-8 5"/>'}).join("")+[112,140,168].map(function(y){return '<path class="fl" d="M758 '+y+'H954"/><path d="M946 '+(y-5)+'l8 5-8 5"/>'}).join("")+'</g>'+t(200,312,"TRONG PHÒNG","middle","#e9f1f5")+t(710,312,"NGOÀI TRỜI","middle","#e9f1f5")+'</svg>';
+  sd.appendChild(anim(h,"Chạy quạt"));
+  sd.appendChild(capEl(["Có ở cả Mono và Inverter (trong phòng):","① Nhiệt độ phòng: ở lối gió phòng đi vào","② Nhiệt độ dàn lạnh: kẹp sát ống đồng của dàn lạnh","Chỉ có ở Inverter (khoanh xanh, ở dàn nóng):","③ Nhiệt độ ngoài trời: sát mặt sau dàn ống đồng lá thép","④ Nhiệt độ dàn nóng: kẹp trên ống của dàn nóng","⑤ Nhiệt độ đầu đẩy máy nén: kẹp trên ống đẩy, sát máy nén"]));
+  return sd;
+ }
+ if(w==="flow"){
+  var N=[["AC 220V","nguồn lưới"],["Cầu diode + tụ","chỉnh lưu, lọc"],["DC 300V","hai điểm P và N"],["IPM","6 transistor"],["Motor 3 pha","máy nén"]];
+  h='<svg viewBox="0 0 900 150" role="img" aria-label="Chuỗi biến đổi điện của máy inverter">';
+  N.forEach(function(a,k){var s=Math.max(1,k),x=10+k*180;
+   h+='<g data-s="'+s+'"><rect x="'+x+'" y="30" width="140" height="64" rx="10" fill="#0f2330" stroke="'+(k<2?M:I)+'" stroke-width="2"/>'+T(x+70,67,a[0],'text-anchor="middle" style="fill:#e9f1f5;font-size:15px;font-weight:700"')+T(x+70,116,a[1],'text-anchor="middle" style="font-size:13px"')+'</g>';
+   if(k<4)h+='<line data-s="'+(k+1)+'" class="fl" x1="'+(x+146)+'" x2="'+(x+174)+'" y1="62" y2="62" stroke="'+I+'" stroke-width="3"/>'});
+  var d=div("art");d.appendChild(anim(h+'</svg>',"Chạy dòng điện"));return d;
+ }
+ if(w==="motor"){
+  var cx=[90,180,270],ny=[100,108,116],tm=[[380,70,"W"],[380,108,"V"],[380,146,"U"]],ct=[470,108];
+  h='<svg viewBox="0 0 900 300" role="img" aria-label="Mạch IPM 6 transistor và motor máy nén">';
+  h+='<path d="M40 24H300M40 200H300" stroke="'+G+'" stroke-width="3"/>'+T(8,20,"P (+)",'style="fill:#e9f1f5"')+T(8,218,"N (–)",'style="fill:#e9f1f5"');
+  cx.forEach(function(x,k){
+   h+='<path d="M'+x+' 24V200" stroke="#46606f" stroke-width="2"/><circle cx="'+x+'" cy="'+ny[k]+'" r="3" fill="#9db0bc"/>';
+   [[48,2*k+1],[134,2*k+2]].forEach(function(b){h+='<rect x="'+(x-16)+'" y="'+b[0]+'" width="32" height="30" rx="4" fill="#0f2330" stroke="'+G+'"/>'+T(x,b[0]+20,b[1],'text-anchor="middle" style="fill:#e9f1f5;font-size:14px;font-weight:700"')});
+   h+='<path d="M'+x+' '+ny[k]+'L'+tm[k][0]+' '+tm[k][1]+'" stroke="#46606f" stroke-width="2" fill="none"/>';
+  });
+  tm.forEach(function(t){h+='<path d="M'+t[0]+' '+t[1]+'L'+ct[0]+' '+ct[1]+'" stroke="#6fa8c8" stroke-width="5"/>'+T(t[0]+8,t[1]-4,t[2],'style="fill:#e9f1f5;font-weight:700"')});
+  h+=T(470,190,"3 cuộn motor đấu sao",'text-anchor="middle"')+T(190,246,"IPM",'text-anchor="middle" style="fill:#e9f1f5;font-size:12px"');
+  [[[1,4],"90,24 90,100 380,70 470,108 380,108 180,108 180,200"],[[3,6],"180,24 180,108 380,108 470,108 380,146 270,116 270,200"],[[5,2],"270,24 270,116 380,146 470,108 380,70 90,100 90,200"]].forEach(function(s,k){
+   h+='<g data-only="'+(k+1)+'">';
+   s[0].forEach(function(t){var c=Math.floor((t-1)/2),y=t%2?48:134;h+='<rect x="'+(cx[c]-16)+'" y="'+y+'" width="32" height="30" rx="4" fill="'+I+'"/>'+T(cx[c],y+20,t,'text-anchor="middle" style="fill:#06222a;font-size:14px;font-weight:700"')});
+   h+='<polyline class="fl" points="'+s[1]+'" fill="none" stroke="#fff" stroke-width="3"/></g>'});
+  var sc=[730,108];
+  h+='<circle cx="'+sc[0]+'" cy="'+sc[1]+'" r="78" fill="none" stroke="#27394b" stroke-width="2"/>';
+  [["W",-90],["V",30],["U",150]].forEach(function(c){var a=c[1]*PI/180,x=sc[0]+78*cos(a),y=sc[1]+78*sin(a);h+='<circle cx="'+x+'" cy="'+y+'" r="15" fill="#0f2330" stroke="'+I+'" stroke-width="2"/>'+T(x,y+4,c[0],'text-anchor="middle" style="fill:#e9f1f5;font-size:12px;font-weight:700"')});
+  h+='<circle cx="'+sc[0]+'" cy="'+sc[1]+'" r="42" fill="#16293a"/><g data-rot="0,120,240"><rect x="'+(sc[0]-13)+'" y="'+(sc[1]-38)+'" width="26" height="38" fill="#ff6b6b"/><rect x="'+(sc[0]-13)+'" y="'+sc[1]+'" width="26" height="38" fill="#6ba8ff"/>'+T(sc[0],sc[1]-20,"N",'text-anchor="middle" style="fill:#fff;font-weight:700"')+T(sc[0],sc[1]+28,"S",'text-anchor="middle" style="fill:#fff;font-weight:700"')+'</g>'+T(sc[0],210,"Rotor (nam châm) trong motor",'text-anchor="middle"');
+  [["Kích cổng 1 và 4","dòng điện đi vào W, ra V"],["Kích cổng 3 và 6","dòng điện đi vào V, ra U"],["Kích cổng 5 và 2","dòng điện đi vào U, ra W"]].forEach(function(t,k){
+   h+='<g data-s="'+(k+1)+'">'+T(40,238+k*24,"Bước "+(k+1)+": "+t[0]+", "+t[1]+", rotor quay thêm 1/3 vòng.",'style="fill:#e9f1f5;font-size:15px"')+'</g>'});
+  var d=div("art");d.appendChild(anim(h+'</svg>',"Chạy dòng điện"));return d;
+ }
+ if(w==="comm"){
+  h='<svg viewBox="0 0 900 250" role="img" aria-label="Dây nối giữa dàn lạnh và dàn nóng">';
+  [[60,M,"Mono: 2 dây L và N",[["L",-8],["N",8]]],[185,I,"Inverter: 3 dây L, N và tín hiệu (dây số 3)",[["L",-16],["N",0],["tín hiệu",16]]]].forEach(function(r){
+   var y=r[0];
+   [[30,"Dàn lạnh"],[740,"Dàn nóng"]].forEach(function(b){h+='<rect x="'+b[0]+'" y="'+(y-36)+'" width="130" height="72" rx="8" fill="#0f2330" stroke="'+r[1]+'" stroke-width="2"/>'+T(b[0]+65,y+5,b[1],'text-anchor="middle" style="fill:#e9f1f5;font-size:14px"')});
+   h+=T(450,y-46,r[2],'text-anchor="middle" style="fill:'+r[1]+';font-size:15px;font-weight:700"');
+   r[3].forEach(function(l){
+    var yy=y+l[1],sg=l[0]==="tín hiệu",c=l[0]==="L"?"#ff6b6b":"#6ba8ff";
+    if(sg)h+='<line class="fl" x1="160" x2="740" y1="'+(yy-2)+'" y2="'+(yy-2)+'" stroke="'+I+'" stroke-width="2.5"/><line class="fr" x1="160" x2="740" y1="'+(yy+3)+'" y2="'+(yy+3)+'" stroke="#fff" stroke-width="2.5"/><path d="M168 '+(yy-5)+'L160 '+yy+'L168 '+(yy+5)+'M732 '+(yy-5)+'L740 '+yy+'L732 '+(yy+5)+'" stroke="'+I+'" stroke-width="2" fill="none"/>';
+    else h+='<line x1="160" x2="740" y1="'+yy+'" y2="'+yy+'" stroke="'+c+'" stroke-width="3"/>';
+    h+='<rect x="'+(450-(sg?36:12))+'" y="'+(yy-8)+'" width="'+(sg?72:24)+'" height="16" rx="3" fill="#0c1620"/>'+T(450,yy+4,l[0],'text-anchor="middle" style="fill:#e9f1f5;font-size:12px;font-weight:700"');
+   });
+  });
+  var d=div("art");d.appendChild(anim(h+'</svg>',"Chạy tín hiệu"));return d;
+ }
+ var v=a.v,mx=Math.max(v[0],v[1]),d2=div("art");
+ h='<svg viewBox="0 0 400 170" role="img" aria-label="'+v[4]+'">'+T(200,16,v[4],'text-anchor="middle" style="font-size:13px"');
+ [[100,v[0],M,"Mono",v[2]],[230,v[1],I,"Inverter",v[3]]].forEach(function(b){
+  var hh=Math.max(6,b[1]/mx*100);
+  h+='<rect class="gr" x="'+b[0]+'" y="'+(135-hh)+'" width="70" height="'+hh+'" rx="4" fill="'+b[2]+'"/>'+T(b[0]+35,127-hh,b[4],'text-anchor="middle" style="fill:'+b[2]+';font-size:14px;font-weight:700"')+T(b[0]+35,154,b[3],'text-anchor="middle" style="font-size:13px"')});
+ d2.innerHTML=h+'</svg>';return d2;
+}
+var S=[
+[
+"Cấu tạo, nguyên lý hoạt động và ứng dụng",
+null,
+"1. Inverter là gì và cấu tạo máy điều hòa cục bộ|2. Chu trình làm lạnh của máy Mono và máy Inverter|3. So sánh mạch điện và cách điều khiển|4. Ưu nhược điểm và khả năng tiết kiệm điện|5. Lưu ý đặc thù khi sửa chữa bo mạch Inverter|6. Ứng dụng và xu hướng hiện nay",
+{
+"h": "Công nghệ biến tần (Inverter) trên máy điều hòa không khí cục bộ",
+"t": [
+"",
+"Nội dung trình bày"
+]
+}
+],
+[
+"",
+null,
+null,
+{
+"h": "Máy lạnh Inverter là gì?",
+"sec": "1. Inverter là gì & cấu tạo",
+"w": "def",
+"scroll": 1
+}
+],
+[
+"Bốn bộ phận chính của chu trình làm lạnh",
+null,
+null,
+{
+"h": "Cấu tạo máy điều hòa cục bộ",
+"sec": "1. Inverter là gì & cấu tạo",
+"w": "cycle",
+"n": 4
+}
+],
+[
+"Chu trình làm lạnh: Mono và Inverter",
+"Máy nén chỉ BẬT hết công suất hoặc TẮT hẳn. Ống mao dẫn có tiết diện cố định nên lưu lượng môi chất không đổi được.",
+"Tốc độ máy nén đổi theo 3 mức Thấp – Trung – Cao. Van tiết lưu điện tử (EEV) mở ít, vừa hay nhiều để khớp với lưu lượng gas.",
+{
+"h": "Mô phỏng chu trình làm lạnh",
+"sec": "2. Chu trình làm lạnh",
+"w": "cyc2"
+}
+],
+[
+"Nhiệt độ phòng theo thời gian",
+null,
+null,
+{
+"h": "So sánh nhiệt độ phòng: Mono và Inverter",
+"sec": "2. Chu trình làm lạnh",
+"c": 1
+}
+],
+[
+"",
+"Chỉ có hai trạng thái: chạy hết công suất hoặc ngắt hẳn. Đạt nhiệt độ cài đặt thì ngắt, phòng nóng lên thì bật lại nên nhiệt độ lên xuống.",
+"Đổi tốc độ máy nén liên tục theo tải nhiệt. Đạt nhiệt độ thì giảm tốc để duy trì chứ không ngắt hẳn nên nhiệt độ gần như đứng yên.",
+{
+"h": "Điều khiển công suất và giữ nhiệt độ",
+"sec": "2. Chu trình làm lạnh",
+"a": [
+"tpm",
+"tpi"
+]
+}
+],
+[
+"",
+"Chạy một mức công suất nên mất thời gian T để đạt nhiệt độ cài đặt. Sau đó nhiệt độ dao động lớn, khoảng ±2–3°C.",
+"Chạy tốc độ cao lúc đầu, đạt nhiệt độ cài đặt sau khoảng 1/2 T (theo tài liệu của hãng). Sau đó dao động nhỏ, khoảng ±0,5°C.",
+{
+"h": "Tốc độ làm lạnh và độ ổn định",
+"sec": "2. Chu trình làm lạnh",
+"a": [
+"rm",
+"ri"
+]
+}
+],
+[
+"",
+"Nguồn AC 220V đi qua CB bảo vệ, relay/contactor (contactor ở máy lớn) và tụ chạy (+ tụ đề tùy dòng) tới máy nén 1 pha. Bo dàn lạnh đọc cảm biến rồi đóng hoặc ngắt nguồn.",
+"Mạch nhiều tầng: lọc nhiễu EMI, cầu diode chỉnh lưu, tụ lọc DC 300V (+ cuộn kháng/PFC tùy dòng), IPM tạo điện 3 pha. Hai bộ xử lý trao đổi dữ liệu qua dây số 3 và phát 6 xung PWM kích IPM.",
+{
+"h": "So sánh sơ đồ khối mạch điện",
+"sec": "3. Mạch điện & điều khiển",
+"w": "blocks",
+"n": 2
+}
+],
+[
+"",
+"Motor AC 1 pha (thường dùng tụ chạy, một số máy có thêm tụ đề). Tốc độ cố định theo tần số lưới 50 Hz.",
+"Motor 3 pha (thường BLDC hoặc nam châm vĩnh cửu), 3 cuộn đấu sao lệch 120°. Đổi tần số là đổi tốc độ.",
+{
+"h": "Motor máy nén",
+"sec": "3. Mạch điện & điều khiển",
+"w": "motor",
+"n": 3
+}
+],
+[
+"",
+"Cấp thẳng AC 220V qua relay hoặc contactor. Không có khâu biến đổi nào ở giữa.",
+"AC 220V qua cầu diode và tụ thành DC 300V (P–N), rồi IPM biến thành AC 3 pha tần số thay đổi.",
+{
+"h": "Nguồn cấp cho máy nén",
+"sec": "3. Mạch điện & điều khiển",
+"w": "flow",
+"n": 4
+}
+],
+[
+"",
+"Đơn giản, chủ yếu là relay và tụ. Ít linh kiện nên ít điểm hỏng.",
+"Bo công suất phức tạp: cầu diode, tụ lọc lớn, IPM, bộ xử lý riêng, cuộn lọc và mạch giao tiếp dàn lạnh.",
+{
+"h": "Bo mạch dàn nóng",
+"sec": "3. Mạch điện & điều khiển",
+"a": [
+"bm",
+"bi"
+]
+}
+],
+[
+"",
+"Chỉ cần 2 dây nguồn L và N. Bo điều khiển chỉ đóng hoặc ngắt nguồn cho dàn nóng.",
+"Thêm dây thứ 3 là dây tín hiệu: đường dữ liệu hai chiều giữa hai bộ xử lý qua cầu quang. Phải đúng dây số 3 mới chạy được.",
+{
+"h": "Giao tiếp giữa 2 dàn",
+"sec": "3. Mạch điện & điều khiển",
+"w": "comm"
+}
+],
+[
+"",
+"Thường chỉ 1–2 cảm biến nhiệt: nhiệt độ phòng và dàn lạnh.",
+"Nhiều hơn hẳn: ngoài trời, dàn nóng, đầu đẩy máy nén, có thể thêm cảm biến dòng.",
+{
+"h": "Cảm biến nhiệt độ",
+"sec": "3. Mạch điện & điều khiển",
+"w": "sens"
+}
+],
+[
+"",
+"Hầu hết dùng ống mao dẫn, lưu lượng gas cố định.",
+"Nhiều máy dùng van tiết lưu điện tử (EEV) chỉnh lưu lượng gas phía sau van theo tốc độ máy nén. Đời thấp vẫn có thể dùng mao dẫn.",
+{
+"h": "Van tiết lưu",
+"sec": "3. Mạch điện & điều khiển",
+"a": [
+"cm",
+"ev"
+]
+}
+],
+[
+"",
+"Thường chạy một tốc độ cố định bất kể tải.",
+"Hay dùng motor quạt DC nhiều cấp tốc độ, tăng giảm theo tải và nhiệt độ ngoài trời.",
+{
+"h": "Quạt dàn nóng",
+"sec": "3. Mạch điện & điều khiển",
+"a": [
+"fm",
+"fi"
+]
+}
+],
+[
+"",
+"Tốn điện hơn vì bật/tắt liên tục và luôn chạy hết công suất khi hoạt động.",
+"Tiết kiệm khoảng 30–60% khi chạy lâu (số liệu tham khảo, tùy nguồn và điều kiện dùng), nhờ chạy tốc độ thấp với hiệu suất cao.",
+{
+"h": "Tiêu thụ điện cộng dồn",
+"sec": "4. Ưu nhược điểm & tiết kiệm điện",
+"a": [
+"em",
+"ei"
+]
+}
+],
+[
+"",
+null,
+"Mức dùng điện: điều hòa chiếm trung bình khoảng 40% điện năng của một hộ gia đình ở Việt Nam (theo trang tiết kiệm năng lượng của Bộ Công Thương)|Mức tiết kiệm: Inverter thường được nêu khoảng 30–60% so với máy thường, số liệu tham khảo và khác nhau tùy nguồn|Nhãn năng lượng: máy biến tần xếp hạng theo TCVN 7830:2021, tối đa 5 sao|Chỉ số CSPF trên nhãn là hiệu suất cả mùa làm lạnh, càng cao càng tiết kiệm|Tiết kiệm thật phụ thuộc số giờ dùng, nhiệt độ cài đặt và chất lượng lắp đặt",
+{
+"h": "Đánh giá khả năng tiết kiệm điện",
+"sec": "4. Ưu nhược điểm & tiết kiệm điện",
+"t": [
+"",
+"Cách đánh giá"
+]
+}
+],
+[
+"",
+"Rất lớn, khoảng 5–7 lần dòng định mức, dễ gây sụt áp và nhảy CB.",
+"Khởi động mềm, tăng tốc từ từ nên dòng khởi động nhỏ, ít ảnh hưởng lưới điện.",
+{
+"h": "Dòng khởi động",
+"sec": "4. Ưu nhược điểm & tiết kiệm điện",
+"w": "bar",
+"v": [
+6,
+1.5,
+"5–7 lần",
+"nhỏ hơn nhiều",
+"Dòng khởi động so với dòng định mức"
+]
+}
+],
+[
+"",
+"Điện áp thấp: dễ không đề được, có thể hại máy nén|Hệ số công suất: không có mạch hiệu chỉnh|Nhiễu điện: gần như không có vấn đề",
+"Điện áp thấp: thường chịu được dải điện áp rộng hơn, điện yếu vẫn ít khó đề|Hệ số công suất: có thể có mạch PFC, tùy dòng máy|Nhiễu điện: sinh nhiễu EMI và sóng hài, cần cuộn lọc và mạch lọc",
+{
+"h": "Điện áp, hệ số công suất và nhiễu điện",
+"sec": "4. Ưu nhược điểm & tiết kiệm điện"
+}
+],
+[
+"",
+"Nghe tiếng “cạch” khi máy nén bật tắt|Phòng lúc lạnh lúc hơi nóng|Đèn có thể chớp khi máy đề do dòng khởi động lớn|Tiền điện cao hơn",
+"Chạy êm, ít nghe tiếng bật tắt|Lạnh nhanh rồi giữ nhiệt đều|Khởi động mềm, ít ảnh hưởng đèn và CB|Tiền điện thấp hơn",
+{
+"h": "Trải nghiệm thực tế khi sử dụng",
+"sec": "4. Ưu nhược điểm & tiết kiệm điện"
+}
+],
+[
+"",
+"Độ ồn: ồn hơn mỗi lần máy nén đề và ngắt, có tiếng “cạch”|Độ thoải mái: dễ lạnh rồi nóng luân phiên theo chu kỳ bật/tắt",
+"Độ ồn: êm hơn khi chạy tốc độ thấp, không có tiếng bật tắt đột ngột|Độ thoải mái: nhiệt ổn định, hút ẩm đều hơn nên phòng dễ chịu hơn",
+{
+"h": "Độ ồn và độ thoải mái",
+"sec": "4. Ưu nhược điểm & tiết kiệm điện"
+}
+],
+[
+"",
+"Với máy 2 chiều, sưởi yếu và tốn điện hơn.",
+"Sưởi hiệu quả hơn, nhất là trời lạnh, vì máy nén tăng tốc vượt công suất định mức.",
+{
+"h": "Chế độ sưởi (máy 2 chiều)",
+"sec": "4. Ưu nhược điểm & tiết kiệm điện"
+}
+],
+[
+"",
+"Tuổi thọ: máy nén đề/ngắt nhiều nên hao mòn cơ khí hơn|Sửa chữa: đơn giản, thay tụ, relay, contactor hoặc máy nén|Chi phí sửa: linh kiện rẻ, dễ tìm|Chẩn đoán: ít tự chẩn đoán, chủ yếu đo bằng tay",
+"Tuổi thọ: máy nén ít hao mòn, nhưng IPM, tụ, bo mạch dễ hỏng do nóng, ẩm, sét|Sửa chữa: cần kiến thức điện tử, đo IPM, kiểm tra bo, đọc mã lỗi|Chi phí sửa: bo dàn nóng và IPM đắt hơn nhiều|Chẩn đoán: mã lỗi chi tiết, đèn TIMER nhấp nháy, dễ khoanh vùng",
+{
+"h": "Độ bền, sửa chữa và chi phí",
+"sec": "4. Ưu nhược điểm & tiết kiệm điện"
+}
+],
+[
+"",
+"Rẻ hơn, phù hợp ngân sách thấp.",
+"Đắt hơn khoảng 20–40%, nhưng thường hoàn vốn sau 1–3 năm nếu dùng nhiều.",
+{
+"h": "Giá mua và thời gian hoàn vốn",
+"sec": "4. Ưu nhược điểm & tiết kiệm điện",
+"w": "bar",
+"v": [
+100,
+130,
+"100%",
+"+20–40%",
+"Giá mua (tham khảo)"
+]
+}
+],
+[
+"",
+"Dễ tính, lắp hơi sơ sài vẫn thường chạy được.",
+"Nhạy hơn với lắp sai: dây nối kém, ống quá dài hoặc đấu sai dây tín hiệu.",
+{
+"h": "Yêu cầu lắp đặt",
+"sec": "4. Ưu nhược điểm & tiết kiệm điện"
+}
+],
+[
+"",
+"Tiết kiệm điện khi chạy lâu|Làm lạnh nhanh, nhiệt độ ổn định|Chạy êm, khởi động mềm|Chịu được dải điện áp rộng hơn|Có mã lỗi chi tiết giúp chẩn đoán",
+"Giá mua cao hơn|Bo mạch phức tạp, IPM và tụ dễ hỏng do nóng, ẩm, sét|Chi phí sửa cao, cần thợ có kiến thức điện tử|Nhạy hơn với lắp sai và điện áp bất thường|Sinh nhiễu điện, cần mạch lọc",
+{
+"h": "Ưu điểm và nhược điểm của Inverter",
+"sec": "4. Ưu nhược điểm & tiết kiệm điện",
+"t": [
+"Ưu điểm",
+"Nhược điểm"
+]
+}
+],
+[
+"",
+null,
+null,
+{
+"h": "Lưu ý an toàn khi sửa bo mạch Inverter",
+"sec": "5. Lưu ý sửa chữa bo Inverter",
+"w": "cap300",
+"n": 4
+}
+],
+[
+"",
+null,
+null,
+{
+"h": "Kiểm tra IPM và máy nén",
+"sec": "5. Lưu ý sửa chữa bo Inverter",
+"w": "ipm",
+"n": 3
+}
+],
+[
+"",
+null,
+"Đọc mã lỗi: đèn TIMER nhấp nháy, tra bảng mã trong tài liệu của hãng|Nguyên nhân gốc: tìm trước khi thay IPM, như máy nén chạm hoặc kẹt, quạt dàn nóng hỏng, thiếu gas, điện áp bất thường|Dây tín hiệu và nguồn: kiểm tra dây số 3 và nguồn 12V, 5V trước khi kết luận hỏng bo|Thay IPM: vệ sinh mặt tản nhiệt, bôi keo tản nhiệt mỏng đều, siết vít đều tay, hàn chân kỹ|Thay bo: đúng mã model, bo dàn nóng và dàn lạnh phải tương thích|Phòng sự cố: nguồn ổn định và chống sét để tránh hỏng lại",
+{
+"h": "Quy trình và lưu ý khi thay linh kiện",
+"sec": "5. Lưu ý sửa chữa bo Inverter",
+"t": [
+"",
+"Các lưu ý đặc thù"
+]
+}
+],
+[
+"",
+null,
+"Điều hòa treo tường dân dụng: các hãng lớn đều có dòng Inverter, ngày càng phổ biến ở Việt Nam|Điều hòa multi, VRV/VRF: dùng biến tần để chia công suất cho nhiều phòng|Khí hậu nóng ẩm, dùng nhiều giờ mỗi ngày nên Inverter phát huy hiệu quả|Nhiều máy mới dùng môi chất R32 và điều khiển qua Wi-Fi|Cùng nguyên lý còn dùng trong tủ lạnh, máy giặt, quạt, máy bơm|Với sinh viên: cần nắm sơ đồ khối, đo kiểm IPM, đọc mã lỗi",
+{
+"h": "Ứng dụng và xu hướng hiện nay",
+"sec": "6. Ứng dụng & xu hướng",
+"t": [
+"",
+"Ứng dụng"
+]
+}
+],
+[
+"",
+"Dùng ít (phòng khách thỉnh thoảng, phòng ít dùng)|Ngân sách thấp|Cần máy dễ sửa, dễ tìm linh kiện",
+"Dùng nhiều giờ mỗi ngày (phòng ngủ, văn phòng)|Quan tâm tiền điện|Điện lưới yếu|Cần êm và ổn định",
+{
+"h": "Nên chọn Mono hay Inverter?",
+"sec": "6. Ứng dụng & xu hướng",
+"t": [
+"Chọn Mono khi",
+"Chọn Inverter khi"
+]
+}
+],
+[
+"",
+null,
+"Inverter đổi tốc độ máy nén theo tải nên nhanh lạnh, ổn định, êm và tiết kiệm điện|Đánh đổi là giá cao hơn, bo mạch phức tạp, sửa chữa đắt|Mạch công suất: chỉnh lưu, lọc DC 300V, IPM tạo điện 3 pha cho máy nén|Khi sửa bo: xả tụ, đo IPM, đọc mã lỗi, tìm nguyên nhân gốc|Dùng nhiều giờ mỗi ngày thì Inverter thường có lợi hơn",
+{
+"h": "Kết luận",
+"sec": "6. Ứng dụng & xu hướng",
+"t": [
+"",
+"Điều cần nhớ"
+]
+}
+],
+[
+"",
+null,
+"Tài liệu kỹ thuật và đào tạo của hãng Panasonic về máy lạnh Inverter (nguyên lý vận hành, hệ thống điều khiển máy nén, bộ transistor IPM)|Bộ Công Thương, trang thông tin tiết kiệm năng lượng (trích dẫn trong bài của Midea Việt Nam, 27/10/2026)|TCVN 7830:2021, nhãn năng lượng điều hòa không khí|Thông tin sản phẩm và mức tiết kiệm điện tham khảo: FPT Shop, CellphoneS (2026)",
+{
+"h": "Tài liệu tham khảo",
+"sec": "6. Ứng dụng & xu hướng",
+"t": [
+"",
+"Nguồn"
+]
+}
+]
+];
+var st=document.getElementById("st"),pvb=document.getElementById("pv"),nxb=document.getElementById("nx"),sel=0,step=1;
+function txt(t){if(t.indexOf("|")<0)return "<p>"+t+"</p>";return "<ul><li>"+t.split("|").map(function(x){return x.replace(/^([^:]{2,24}):/,"<b>$1:</b>")}).join("</li><li>")+"</li></ul>"}
+var zoomPct=100,scEl=null;
+function fitSlide(){
+ if(!scEl)return;
+ var a=(S[sel]&&S[sel][3])||{};
+ var isScroll=!!a.scroll;
+ var isDesk=window.innerWidth>768;
+ scEl.style.zoom="";
+ scEl.style.transform="";
+ st.classList.toggle("scroll-ok",isScroll);
+ st.classList.toggle("zoomed",zoomPct!==100);
+ st.classList.toggle("fit",isDesk&&!isScroll&&zoomPct===100);
+ if(zoomPct!==100){
+  scEl.style.zoom=(zoomPct/100).toFixed(2);
+  return;
+ }
+ if(!isDesk||isScroll)return;
+ var cs=getComputedStyle(st);
+ var availH=st.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+ var needH=scEl.scrollHeight;
+ if(availH>0&&needH>availH+2){
+  var ratio=Math.max(0.62,Math.min(1,availH/needH));
+  scEl.style.zoom=ratio.toFixed(3);
+ }
+}
+function setZoom(p){
+ zoomPct=Math.max(70,Math.min(150,Math.round(p/10)*10));
+ var zr=document.getElementById("zmReset"),zi=document.getElementById("zmIn"),zo=document.getElementById("zmOut");
+ if(zr)zr.textContent=zoomPct+"%";
+ if(zo)zo.disabled=zoomPct<=70;
+ if(zi)zi.disabled=zoomPct>=150;
+ fitSlide();
+}
+function render(){
+ live=[];var s=S[sel],a=s[3]||{};
+ st.className="stage"+(a.c?" cover":"")+(a.scroll?" scroll-ok":"");
+ var secBadge=a.sec?'<div class="sec"><b>Mục '+a.sec.split(".")[0]+'</b><span>'+a.sec.replace(/^\d+\.\s*/,"")+'</span></div>':'';
+ st.innerHTML='<span class="num">'+(sel+1)+' / '+S.length+'</span>';
+ scEl=div("sc");
+ scEl.innerHTML=secBadge+'<h1>'+(a.h||"Inverter và Mono khác nhau ở đâu")+'</h1><div class="hb"></div>'+(s[0]?'<p class="pt">'+s[0]+'</p>':'');
+ if(a.c){scEl.appendChild(chart(C.both))}
+ if(a.w)scEl.appendChild(wide(a));
+ if(s[1]||s[2]){
+  var g=div("cols"+(!s[1]||!s[2]?" one":""));
+  [["m",a.t?a.t[0]:"Mono",s[1],0],["i",a.t?a.t[1]:"Inverter",s[2],1]].forEach(function(c){
+   if(!c[2])return;
+   var d=div("col "+c[0],"<h3>"+c[1]+"</h3>");
+   if(a.a)d.appendChild(ART[a.a[c[3]]]());
+   d.insertAdjacentHTML("beforeend",txt(c[2]));g.appendChild(d);
+  });
+  scEl.appendChild(g);
+ }
+ st.appendChild(scEl);
+ ap();
+ fitSlide();
+ requestAnimationFrame(fitSlide);
+}
+function ap(){
+ st.querySelectorAll("[data-s]").forEach(function(e){e.classList.toggle("on",+e.dataset.s<=step)});
+ st.querySelectorAll("[data-only]").forEach(function(e){e.classList.toggle("on",+e.dataset.only===step)});
+ st.querySelectorAll("[data-rot]").forEach(function(e){e.style.transform="rotate("+e.dataset.rot.split(",")[step-1]+"deg)"});
+ pvb.disabled=sel===0&&step===1;nxb.disabled=sel===S.length-1&&step===mx();
+}
+function mx(){return S[sel][3]&&S[sel][3].n||1}
+function go(i,end){sel=i;step=1;render();if(end){step=mx();ap()}window.scrollTo(0,0)}
+function nx(){if(step<mx()){step++;ap()}else if(sel<S.length-1)go(sel+1)}
+function pv(){if(step>1){step--;ap()}else if(sel>0)go(sel-1,1)}
+nxb.onclick=nx;pvb.onclick=pv;
+var zmOut=document.getElementById("zmOut"),zmIn=document.getElementById("zmIn"),zmReset=document.getElementById("zmReset"),fsBtn=document.getElementById("fsBtn");
+if(zmOut)zmOut.onclick=function(){setZoom(zoomPct-10)};
+if(zmIn)zmIn.onclick=function(){setZoom(zoomPct+10)};
+if(zmReset)zmReset.onclick=function(){setZoom(100)};
+if(fsBtn)fsBtn.onclick=function(){
+ if(!document.fullscreenElement){if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(function(){});}
+ else{if(document.exitFullscreen)document.exitFullscreen().catch(function(){});}
+};
+var _rzT=null;
+window.addEventListener("resize",function(){clearTimeout(_rzT);_rzT=setTimeout(fitSlide,60)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitSlide);
+document.addEventListener("keydown",function(e){
+ if(e.target.tagName==="INPUT"||(e.target.tagName==="BUTTON"&&e.key===" "))return;
+ if(e.key==="ArrowRight"||e.key==="PageDown"){e.preventDefault();nx()}
+ else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();pv()}
+ else if(e.key==="+"||e.key==="="){setZoom(zoomPct+10)}
+ else if(e.key==="-"||e.key==="_"){setZoom(zoomPct-10)}
+ else if(e.key==="0"){setZoom(100)}
+});
+var sx=null;
+st.addEventListener("touchstart",function(e){sx=e.touches[0].clientX},{passive:true});
+st.addEventListener("touchend",function(e){if(sx===null)return;var d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>70){d<0?nx():pv()}});
+render();
+</script>
+</body>
+</html>
