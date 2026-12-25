@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Pikachu Đối Kháng 2 Người - Arcade Retro</title>
+  <style>
+    :root {
+      --bg-dark: #0f0f17;
+      --bg-panel: #1a1a28;
+      --gold-top: #ffe066;
+      --gold-mid: #f5a623;
+      --gold-bot: #c87400;
+      --tile-top: #ffffff;
+      --tile-mid: #ffd6f0;
+      --tile-bot: #e695c6;
+      --tile-side: #b85b94;
+      --neon-green: #00ff33;
+      --p1-color: #38bdf8;
+      --p2-color: #fb7185;
+      --text-main: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top, #231932 0%, #09090e 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    /* ===== SHARED CARD STYLE ===== */
+    .card-screen {
+      width: 100%;
+      max-width: 560px;
+      background: rgba(20, 20, 34, 0.96);
+      border: 2px solid #f5a623;
+      border-radius: 18px;
+      padding: 20px;
+      margin: 12px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7), 0 0 24px rgba(245, 166, 35, 0.25);
+    }
+
+    .title-wrap {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .title-wrap h1 {
+      margin: 0;
+      font-size: clamp(22px, 5vw, 30px);
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      color: #ffe066;
+      text-shadow: 0 3px 0 #b86600, 0 0 18px rgba(255, 208, 0, 0.45);
+    }
+
+    .title-wrap p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: #f9a8d4;
+      font-weight: 600;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: #fbbf24;
+      text-transform: uppercase;
+      margin: 12px 0 6px;
+      letter-spacing: 0.6px;
+    }
+
+    .btn-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .opt-btn {
+      background: #25253a;
+      border: 2px solid #3f3f5f;
+      border-radius: 10px;
+      color: #e2e8f0;
+      padding: 9px 6px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .opt-btn small {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    .opt-btn.active {
+      background: linear-gradient(180deg, #ff79c6 0%, #c84b92 100%);
+      border-color: #ffe066;
+      color: #fff;
+      box-shadow: 0 0 12px rgba(255, 121, 198, 0.45);
+    }
+
+    .opt-btn.active small {
+      color: #fff3fa;
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #25253a;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid #3f3f5f;
+    }
+
+    .slider-row input[type="range"] {
+      flex: 1;
+      accent-color: #f5a623;
+      cursor: pointer;
+    }
+
+    .time-badge {
+      min-width: 58px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 15px;
+      color: #00ff33;
+      background: #0d1610;
+      border: 1px solid #00ff33;
+      border-radius: 8px;
+      padding: 4px 8px;
+    }
+
+    /* Online panel in Lobby */
+    #onlinePanel {
+      display: none;
+      margin-top: 12px;
+      background: #141424;
+      border: 1px dashed #38bdf8;
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    #onlinePanel.show {
+      display: block;
+    }
+
+    .conn-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      display: inline-block;
+      line-height: 1.35;
+    }
+    .conn-badge.ok { background: rgba(34, 197, 94, 0.2); color: #4ade80; border: 1px solid #22c55e; }
+    .conn-badge.wait { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid #f59e0b; }
+
+    .input-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .input-row input {
+      flex: 1;
+      background: #0b0b14;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      color: #fff;
+      padding: 9px 10px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .input-row input:focus {
+      border-color: #ffe066;
+    }
+
+    .mini-btn {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .mini-btn.green { background: #16a34a; }
+    .mini-btn.orange { background: #d97706; }
+    .mini-btn.gray { background: #475569; }
+    .mini-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .arcade-btn {
+      width: 100%;
+      margin-top: 16px;
+      padding: 13px;
+      font-size: 18px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: #2b1400;
+      background: linear-gradient(180deg, var(--gold-top) 0%, var(--gold-mid) 55%, var(--gold-bot) 100%);
+      border: 2px solid #fff3b0;
+      border-radius: 12px;
+      box-shadow: 0 5px 0 #7a4200, 0 8px 20px rgba(0, 0, 0, 0.5);
+      cursor: pointer;
+      transition: transform 0.08s ease, opacity 0.2s ease;
+    }
+
+    .arcade-btn:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #7a4200;
+    }
+
+    .arcade-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      filter: grayscale(0.6);
+    }
+
+    /* ===== WAITING ROOM SCREEN ===== */
+    #waitingRoom {
+      display: none;
+    }
+
+    #waitingRoom.show {
+      display: block;
+    }
+
+    .room-code-banner {
+      background: #0d111d;
+      border: 2px solid #00ff33;
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      margin-bottom: 14px;
+      box-shadow: 0 0 18px rgba(0, 255, 51, 0.2);
+    }
+
+    .room-code-banner .lbl {
+      font-size: 12px;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+
+    .room-code-banner .code {
+      font-size: 40px;
+      font-weight: 900;
+      letter-spacing: 8px;
+      color: #00ff33;
+      margin: 4px 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .share-url-preview {
+      font-size: 12px;
+      color: #86efac;
+      word-break: break-all;
+      background: #05070d;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid #1e293b;
+      margin: 8px 0;
+    }
+
+    .players-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .player-slot {
+      background: #1e2436;
+      border: 2px solid #334155;
+      border-radius: 12px;
+      padding: 14px 10px;
+      text-align: center;
+      transition: all 0.25s ease;
+    }
+
+    .player-slot.ready-p1 {
+      border-color: var(--p1-color);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
+    }
+
+    .player-slot.ready-p2 {
+      border-color: var(--p2-color);
+      box-shadow: 0 0 14px rgba(251, 113, 133, 0.35);
+    }
+
+    .player-slot .avatar {
+      font-size: 32px;
+      margin-bottom: 6px;
+    }
+
+    .player-slot .name {
+      font-size: 14px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .player-slot .status {
+      margin-top: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    .status.ok {
+      background: rgba(34, 197, 94, 0.2);
+      color: #4ade80;
+    }
+
+    .status.waiting {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fbbf24;
+    }
+
+    .room-settings-summary {
+      background: #141826;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 12px;
+      color: #cbd5e1;
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 6px;
+      border: 1px solid #2d3748;
+      margin-bottom: 10px;
+    }
+
+    /* ===== GAME SCREEN ===== */
+    #gameScreen {
+      display: none;
+      width: 100%;
+      max-width: 1120px;
+      padding: 10px;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    #gameScreen.show {
+      display: flex;
+    }
+
+    .hud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(15, 15, 25, 0.92);
+      border: 2px solid #f5a623;
+      border-radius: 12px;
+      padding: 8px 12px;
+    }
+
+    .score-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .player-badge {
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      background: #1e293b;
+      border: 2px solid transparent;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .player-badge.p1.active-turn {
+      border-color: var(--p1-color);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.5);
+    }
+
+    .player-badge.p2.active-turn {
+      border-color: var(--p2-color);
+      box-shadow: 0 0 12px rgba(251, 113, 133, 0.5);
+    }
+
+    .timer-wrap {
+      flex: 1;
+      min-width: 160px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rainbow-bar-bg {
+      flex: 1;
+      height: 18px;
+      background: #000;
+      border: 2px solid #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      padding: 2px;
+    }
+
+    .rainbow-bar-fill {
+      height: 100%;
+      width: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff0044, #ff6600, #ffee00, #00ff33, #00ccff, #aa00ff);
+      transition: width 0.25s linear;
+    }
+
+    .timer-text {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--neon-green);
+      min-width: 48px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .main-area {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .side-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 78px;
+    }
+
+    .retro-btn {
+      background: linear-gradient(180deg, #ffe066 0%, #f5a623 55%, #c87400 100%);
+      border: 2px solid #fff3b0;
+      border-radius: 10px;
+      color: #2b1400;
+      font-weight: 900;
+      font-size: 11px;
+      padding: 9px 6px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #7a4200;
+      text-align: center;
+    }
+
+    .retro-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #7a4200;
+    }
+
+    .board-container {
+      position: relative;
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: auto;
+      background: rgba(5, 5, 10, 0.78);
+      border: 2px solid #4c1d45;
+      border-radius: 14px;
+      padding: 12px;
+      min-height: 300px;
+    }
+
+    #board {
+      position: relative;
+      display: grid;
+      gap: 3px;
+    }
+
+    .tile {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      background: linear-gradient(180deg, var(--tile-top) 0%, var(--tile-mid) 65%, var(--tile-bot) 100%);
+      border-radius: 7px;
+      border: 1.5px solid #ff99d6;
+      box-shadow: 0 4px 0 var(--tile-side), inset 0 1px 0 #fff;
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+
+    .tile:hover { filter: brightness(1.06); }
+
+    .tile.selected {
+      background: linear-gradient(180deg, #fffbe6 0%, #ffe066 100%);
+      border: 2.5px solid var(--neon-green);
+      box-shadow: 0 0 12px var(--neon-green), 0 4px 0 #9c7a00;
+      transform: scale(1.06);
+      z-index: 2;
+    }
+
+    .tile.empty {
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #lineCanvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.95);
+      color: #86efac;
+      border: 1px solid #22c55e;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      display: none;
+      z-index: 999;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+      text-align: center;
+      max-width: 90vw;
+    }
+
+    #resultModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+
+    #resultModal.show { display: flex; }
+
+    .modal-card {
+      background: #1a1a2e;
+      border: 3px solid #ffe066;
+      border-radius: 18px;
+      padding: 24px;
+      max-width: 380px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 0 32px rgba(255, 224, 102, 0.35);
+    }
+
+    .modal-card h2 {
+      margin: 0 0 10px;
+      color: #ffe066;
+      font-size: 24px;
+    }
+
+    .modal-card p {
+      margin: 6px 0;
+      font-size: 15px;
+      color: #e2e8f0;
+    }
+
+    @media (max-width: 720px) {
+      .main-area {
+        flex-direction: column-reverse;
+        align-items: stretch;
+      }
+      .side-controls {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .retro-btn {
+        flex: 1;
+        min-width: 60px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== 1. LOBBY SCREEN ===== -->
+  <div id="lobby" class="card-screen">
+    <div class="title-wrap">
+      <h1>PIKACHU ĐỐI KHÁNG 2 NGƯỜI</h1>
+      <p>Ghép cặp tối đa 3 đoạn thẳng • Nhiều điểm hơn sẽ thắng!</p>
+    </div>
+
+    <div class="section-label">Chế độ chơi</div>
+    <div class="btn-group" id="modeGroup">
+      <button class="opt-btn" data-mode="1p">🎮 1 Người<small>Luyện tập</small></button>
+      <button class="opt-btn active" data-mode="2p">⚔️ 2 Người<small>Chung 1 máy</small></button>
+      <button class="opt-btn" data-mode="online">🌐 Solo Online<small>Tạo phòng chờ</small></button>
+    </div>
+
+    <div class="section-label">Kích thước bản đồ</div>
+    <div class="btn-group" id="sizeGroup">
+      <button class="opt-btn" data-size="small">Nhỏ<small>6 × 8 (24 cặp)</small></button>
+      <button class="opt-btn active" data-size="medium">Vừa<small>8 × 12 (48 cặp)</small></button>
+      <button class="opt-btn" data-size="large">Lớn<small>10 × 14 (70 cặp)</small></button>
+    </div>
+
+    <div class="section-label">Chủ đề hình ảnh</div>
+    <div class="btn-group" id="themeGroup">
+      <button class="opt-btn active" data-theme="animals">🐾 Động vật<small>Thú cưng</small></button>
+      <button class="opt-btn" data-theme="fruits">🍉 Trái cây<small>Tươi ngon</small></button>
+      <button class="opt-btn" data-theme="sports">⚽ Thể thao<small>Sôi động</small></button>
+    </div>
+
+    <div class="section-label">Thời gian mỗi ván</div>
+    <div class="slider-row">
+      <input type="range" id="timeSlider" min="60" max="300" step="15" value="180" />
+      <div class="time-badge" id="timeValue">180s</div>
+    </div>
+
+    <!-- Online Entry Controls -->
+    <div id="onlinePanel">
+      <div id="connStatus" class="conn-badge wait">⏳ Đang kiểm tra kết nối Online...</div>
+      <div class="section-label" style="margin-top:0;">Tên của bạn</div>
+      <div class="input-row">
+        <input type="text" id="playerNameInput" maxlength="16" placeholder="Ví dụ: Huy" />
+      </div>
+      <div class="section-label">Nhập mã phòng 4 số để vào (hoặc bấm Tạo phòng)</div>
+      <div class="input-row">
+        <input type="text" id="roomCodeInput" maxlength="4" inputmode="numeric" placeholder="Mã 4 số..." />
+        <button class="mini-btn" id="btnJoinRoom">Vào phòng</button>
+        <button class="mini-btn green" id="btnCreateRoom">Tạo phòng</button>
+      </div>
+    </div>
+
+    <button class="arcade-btn" id="btnStart">BẮT ĐẦU CHƠI</button>
+  </div>
+
+  <!-- ===== 2. WAITING ROOM SCREEN ===== -->
+  <div id="waitingRoom" class="card-screen">
+    <div class="title-wrap">
+      <h1>PHÒNG CHỜ SOLO</h1>
+      <p id="waitingRoleText">Đang chờ đối thủ nhập mã phòng...</p>
+    </div>
+
+    <div class="room-code-banner">
+      <div class="lbl">Mã Phòng Của Bạn</div>
+      <div class="code" id="wrRoomCode">----</div>
+      <div class="share-url-preview" id="wrShareUrl"></div>
+      <div style="display:flex; gap:8px; justify-content:center; margin-top:8px;">
+        <button class="mini-btn green" id="wrCopyLink" style="flex:1;">Copy Link Phòng</button>
+        <button class="mini-btn orange" id="wrShareZalo" style="flex:1;">Chia sẻ (Zalo)</button>
+      </div>
+    </div>
+
+    <div class="room-settings-summary">
+      <span id="wrSizeText">Map: Vừa (8×12)</span>
+      <span id="wrThemeText">Chủ đề: Động vật</span>
+      <span id="wrTimeText">Thời gian: 180s</span>
+    </div>
+
+    <div class="players-grid">
+      <div class="player-slot ready-p1" id="slotP1">
+        <div class="avatar">😎</div>
+        <div class="name" id="nameP1">Chủ phòng (P1)</div>
+        <div class="status ok" id="statusP1">Đã sẵn sàng</div>
+      </div>
+      <div class="player-slot" id="slotP2">
+        <div class="avatar" id="avatarP2">⏳</div>
+        <div class="name" id="nameP2">Đang chờ P2...</div>
+        <div class="status waiting" id="statusP2">Chưa vào phòng</div>
+      </div>
+    </div>
+
+    <button class="arcade-btn" id="btnHostStart" disabled>CHỜ P2 VÀO PHÒNG...</button>
+    <div style="display:flex; gap:8px; margin-top:10px;">
+      <button class="mini-btn gray" id="btnLeaveRoom" style="flex:1;">← Rời phòng về sảnh</button>
+    </div>
+  </div>
+
+  <!-- ===== 3. GAME SCREEN ===== -->
+  <div id="gameScreen">
+    <div class="hud">
+      <div class="score-box">
+        <div class="player-badge p1 active-turn" id="badgeP1">
+          <span id="hudNameP1">P1:</span> <span id="scoreP1" style="color:#38bdf8;">0</span>
+        </div>
+        <div class="player-badge p2" id="badgeP2">
+          <span id="hudNameP2">P2:</span> <span id="scoreP2" style="color:#fb7185;">0</span>
+        </div>
+        <div style="font-size:12px; color:#cbd5e1;" id="pairsLeft">Còn: 48 cặp</div>
+      </div>
+
+      <div class="timer-wrap">
+        <div class="rainbow-bar-bg">
+          <div class="rainbow-bar-fill" id="timerBar"></div>
+        </div>
+        <div class="timer-text" id="timerText">180s</div>
+      </div>
+    </div>
+
+    <div class="main-area">
+      <div class="side-controls">
+        <button class="retro-btn" id="btnNew">VÁN MỚI</button>
+        <button class="retro-btn" id="btnShuffle">XÁO TRỘN</button>
+        <button class="retro-btn" id="btnPause">TẠM DỪNG</button>
+        <button class="retro-btn" id="btnSound">ÂM: BẬT</button>
+        <button class="retro-btn" id="btnExit">THOÁT</button>
+      </div>
+
+      <div class="board-container" id="boardContainer">
+        <div id="board"></div>
+        <canvas id="lineCanvas"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== RESULT MODAL ===== -->
+  <div id="resultModal">
+    <div class="modal-card">
+      <h2 id="resTitle">KẾT THÚC!</h2>
+      <p id="resDetail"></p>
+      <p id="resScores" style="font-weight:800; color:#86efac; margin-top:10px;"></p>
+      <div style="display:flex; gap:10px; margin-top:18px;">
+        <button class="arcade-btn" id="btnPlayAgain" style="margin-top:0; font-size:14px;">CHƠI LẠI</button>
+        <button class="arcade-btn" id="btnBackLobby" style="margin-top:0; font-size:14px; background:#334155; color:#fff; border-color:#64748b; box-shadow:0 4px 0 #1e293b;">VỀ SẢNH</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script type="module">
+    const THEMES = {
+      animals: ["🐶","🐱","🐭","🐹","🐰","🦊","🐻","🐼","🐨","🐯","🦁","🐮","🐷","🐸","🐵","🐔","🐧","🐦","🦆","🦅","🦉","🐺","🐴","🦄","🐝","🐛","🦋","🐌","🐢","🐍","🐙","🦀","🐬","🐳","🐊","🐘"],
+      fruits:  ["🍎","🍐","🍊","🍋","🍌","🍉","🍇","🍓","🫐","🍈","🍒","🍑","🥭","🍍","🥥","🥝","🍅","🍆","🥑","🥦","🌽","🥕","🧄","🧅","🥔","🍠","🥐","🥯","🍞","🥨","🧀","🥚","🍔","🍟","🍕","🌮"],
+      sports:  ["⚽","🏀","🏈","⚾","🥎","🎾","🏐","🏉","🎱","🏓","🏸","🏒","🏆","🥍","🏏","⛳","🏹","🎣","🥊","🥋","🛹","🛼","🛷","⛸️","🎿","⛷️","🏂","🏋️","🤼","🤸","⛹️","🤺","🤾","🏌️","🏇","🧘"]
+    };
+
+    const SIZES = {
+      small:  { rows: 6,  cols: 8,  label: "Nhỏ (6×8)" },
+      medium: { rows: 8,  cols: 12, label: "Vừa (8×12)" },
+      large:  { rows: 10, cols: 14, label: "Lớn (10×14)" }
+    };
+
+    const THEME_LABELS = {
+      animals: "Động vật",
+      fruits: "Trái cây",
+      sports: "Thể thao"
+    };
+
+    const el = id => document.getElementById(id);
+
+    // ===== FIREBASE CONFIG (Dán cấu hình thật của bạn vào đây để đồng bộ 2 máy qua Internet) =====
+    const MANUAL_FIREBASE_CONFIG = null;
+    /*
+    const MANUAL_FIREBASE_CONFIG = {
+      apiKey: "...",
+      authDomain: "...",
+      projectId: "...",
+      storageBucket: "...",
+      messagingSenderId: "...",
+      appId: "..."
+    };
+    */
+
+    const appId = typeof __app_id !== "undefined" ? __app_id : "pikachu-2p-arcade";
+    let db = null;
+    let currentUser = null;
+    let firebaseActive = false;
+    let roomUnsub = null;
+    let lastProcessedTs = 0;
+
+    // BroadcastChannel for instant 2-tab sync on the same device
+    let bc = null;
+    try { bc = new BroadcastChannel("pikachu_2p_arcade_sync"); } catch (e) {}
+
+    let state = {
+      mode: "2p",
+      size: "medium",
+      theme: "animals",
+      duration: 180,
+      timeLeft: 180,
+      rows: 8,
+      cols: 12,
+      grid: [],
+      selected: null,
+      turn: 1,
+      scoreP1: 0,
+      scoreP2: 0,
+      pairsLeft: 0,
+      timerId: null,
+      paused: false,
+      soundOn: true,
+      roomCode: "",
+      role: null, // "host" | "guest"
+      p1Name: "Chủ phòng",
+      p2Name: "",
+      p2Joined: false,
+      seed: 0,
+      roomStatus: "waiting"
+    };
+
+    async function initFirebaseSafe() {
+      const badge = el("connStatus");
+      try {
+        let cfg = MANUAL_FIREBASE_CONFIG;
+        if (!cfg && typeof __firebase_config !== "undefined" && __firebase_config) {
+          cfg = JSON.parse(__firebase_config);
+        }
+        if (!cfg || !cfg.apiKey) {
+          badge.textContent = "💡 Đang dùng BroadcastChannel (Đồng bộ 2 tab cùng máy). Dán firebaseConfig để chơi 2 máy qua Internet.";
+          badge.className = "conn-badge wait";
+          return false;
+        }
+        const [{ initializeApp }, { getAuth, signInAnonymously, signInWithCustomToken }, { getFirestore }] = await Promise.all([
+          import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
+          import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js"),
+          import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js")
+        ]);
+        const app = initializeApp(cfg);
+        const auth = getAuth(app);
+        db = getFirestore(app);
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+        currentUser = auth.currentUser;
+        firebaseActive = true;
+        badge.textContent = "✅ Đã kết nối Firebase Online (Sẵn sàng 2 máy qua Internet)";
+        badge.className = "conn-badge ok";
+        return true;
+      } catch (err) {
+        console.warn("Firebase fallback to BroadcastChannel:", err);
+        badge.textContent = "💡 Chế độ đồng bộ nội bộ (BroadcastChannel). Dán firebaseConfig hợp lệ để chơi 2 máy khác nhau.";
+        badge.className = "conn-badge wait";
+        return false;
+      }
+    }
+
+    function broadcastLocal(payload) {
+      if (!bc || !state.roomCode) return;
+      try { bc.postMessage({ ...payload, roomCode: state.roomCode }); } catch (e) {}
+    }
+
+    if (bc) {
+      bc.onmessage = ev => {
+        const d = ev.data;
+        if (!d || d.roomCode !== state.roomCode) return;
+
+        if (d.type === "GUEST_JOIN" && state.role === "host") {
+          state.p2Name = d.p2Name || "Người chơi 2";
+          state.p2Joined = true;
+          updateWaitingRoomUI();
+          broadcastLocal({
+            type: "HOST_SYNC",
+            p1Name: state.p1Name,
+            p2Name: state.p2Name,
+            p2Joined: true,
+            size: state.size,
+            theme: state.theme,
+            duration: state.duration
+          });
+          showToast(state.p2Name + " đã vào phòng!");
+          playTone(660, 0.12, "triangle");
+        }
+
+        if (d.type === "HOST_SYNC" && state.role === "guest") {
+          state.p1Name = d.p1Name || state.p1Name;
+          state.p2Name = d.p2Name || state.p2Name;
+          state.p2Joined = Boolean(d.p2Joined);
+          state.size = d.size || state.size;
+          state.theme = d.theme || state.theme;
+          state.duration = d.duration || state.duration;
+          updateWaitingRoomUI();
+        }
+
+        if (d.type === "GAME_START" && state.mode === "online" && state.roomStatus !== "playing") {
+          state.roomStatus = "playing";
+          state.seed = d.seed;
+          state.size = d.size;
+          state.theme = d.theme;
+          state.duration = d.duration;
+          enterGameScreen(true);
+        }
+
+        if (d.type === "MATCH_PAIR" && state.mode === "online" && state.roomStatus === "playing") {
+          if (state.grid[d.a.r] && state.grid[d.a.r][d.a.c]) {
+            const path = findPath(d.a, d.b);
+            if (path) drawPath(path);
+            state.grid[d.a.r][d.a.c] = null;
+            state.grid[d.b.r][d.b.c] = null;
+            state.pairsLeft = Math.max(0, state.pairsLeft - 1);
+            if (d.scorer === 1) state.scoreP1++;
+            else state.scoreP2++;
+            playTone(720, 0.08, "triangle");
+            setTimeout(() => {
+              clearCanvas();
+              renderBoard();
+              updateHUD();
+              if (state.pairsLeft === 0) endGame("Đã ghép hết tất cả các cặp!");
+            }, 200);
+          }
+        }
+      };
+    }
+
+    function seededRandom(seed) {
+      let s = seed % 2147483647;
+      if (s <= 0) s += 2147483646;
+      return () => {
+        s = (s * 16807) % 2147483647;
+        return (s - 1) / 2147483646;
+      };
+    }
+
+    function playTone(freq, dur = 0.08, type = "sine") {
+      if (!state.soundOn) return;
+      try {
+        if (!window._actx) window._actx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = window._actx.createOscillator();
+        const gain = window._actx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.08, window._actx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, window._actx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(window._actx.destination);
+        osc.start();
+        osc.stop(window._actx.currentTime + dur);
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const t = el("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(t._tid);
+      t._tid = setTimeout(() => { t.style.display = "none"; }, 2600);
+    }
+
+    function switchScreen(name) {
+      el("lobby").style.display = name === "lobby" ? "block" : "none";
+      el("waitingRoom").classList.toggle("show", name === "waiting");
+      el("gameScreen").classList.toggle("show", name === "game");
+    }
+
+    function bindGroup(groupId, key, cb) {
+      const group = el(groupId);
+      group.querySelectorAll(".opt-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          group.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          state[key] = btn.dataset[key];
+          if (cb) cb(state[key]);
+        });
+      });
+    }
+
+    bindGroup("modeGroup", "mode", mode => {
+      el("onlinePanel").classList.toggle("show", mode === "online");
+      el("btnStart").style.display = mode === "online" ? "none" : "block";
+    });
+    bindGroup("sizeGroup", "size");
+    bindGroup("themeGroup", "theme");
+
+    el("timeSlider").addEventListener("input", e => {
+      state.duration = parseInt(e.target.value, 10);
+      el("timeValue").textContent = state.duration + "s";
+    });
+
+    function getShareUrl(code) {
+      let base = window.location.origin + window.location.pathname;
+      if (base.startsWith("null") || base.startsWith("file:")) base = window.location.href.split("#")[0];
+      return base + "#room=" + code;
+    }
+
+    function updateWaitingRoomUI() {
+      el("wrRoomCode").textContent = state.roomCode;
+      el("wrShareUrl").textContent = getShareUrl(state.roomCode);
+      el("wrSizeText").textContent = "Map: " + SIZES[state.size].label;
+      el("wrThemeText").textContent = "Chủ đề: " + THEME_LABELS[state.theme];
+      el("wrTimeText").textContent = "Thời gian: " + state.duration + "s";
+
+      el("nameP1").textContent = state.p1Name + " (Chủ phòng)";
+      if (state.p2Joined) {
+        el("slotP2").classList.add("ready-p2");
+        el("avatarP2").textContent = "🔥";
+        el("nameP2").textContent = (state.p2Name || "Người chơi 2") + " (P2)";
+        el("statusP2").textContent = "Đã vào phòng";
+        el("statusP2").className = "status ok";
+      } else {
+        el("slotP2").classList.remove("ready-p2");
+        el("avatarP2").textContent = "⏳";
+        el("nameP2").textContent = "Đang chờ P2...";
+        el("statusP2").textContent = "Chưa vào phòng";
+        el("statusP2").className = "status waiting";
+      }
+
+      const startBtn = el("btnHostStart");
+      if (state.role === "host") {
+        el("waitingRoleText").textContent = state.p2Joined
+          ? "Đối thủ đã sẵn sàng! Nhấn BẮT ĐẦU để vào cùng lúc."
+          : "Gửi mã phòng hoặc link cho bạn bè để vào chung...";
+        startBtn.disabled = !state.p2Joined;
+        startBtn.textContent = state.p2Joined ? "BẮT ĐẦU TRẬN ĐẤU" : "CHỜ P2 VÀO PHÒNG...";
+      } else {
+        el("waitingRoleText").textContent = "Đã vào phòng! Chờ chủ phòng nhấn BẮT ĐẦU...";
+        startBtn.disabled = true;
+        startBtn.textContent = "CHỜ CHỦ PHÒNG BẮT ĐẦU...";
+      }
+    }
+
+    function detachRoomListener() {
+      if (roomUnsub) {
+        try { roomUnsub(); } catch (e) {}
+        roomUnsub = null;
+      }
+    }
+
+    async function subscribeFirebaseRoom(code) {
+      if (!firebaseActive || !db) return;
+      detachRoomListener();
+      try {
+        const { doc, onSnapshot } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js");
+        const ref = doc(db, "artifacts", appId, "public", "data", "rooms", String(code));
+        roomUnsub = onSnapshot(ref, snap => {
+          if (!snap.exists()) return;
+          const d = snap.data();
+          state.size = d.size || state.size;
+          state.theme = d.theme || state.theme;
+          state.duration = d.duration || state.duration;
+          state.p1Name = d.hostName || state.p1Name;
+          state.p2Name = d.guestName || state.p2Name;
+          const wasJoined = state.p2Joined;
+          state.p2Joined = Boolean(d.guestJoined);
+
+          if (state.roomStatus === "waiting") {
+            updateWaitingRoomUI();
+            if (state.role === "host" && !wasJoined && state.p2Joined) {
+              showToast(state.p2Name + " đã vào phòng!");
+              playTone(660, 0.12, "triangle");
+            }
+          }
+
+          if (d.status === "playing" && state.roomStatus !== "playing") {
+            state.roomStatus = "playing";
+            state.seed = d.seed || Date.now();
+            lastProcessedTs = 0;
+            enterGameScreen(true);
+            return;
+          }
+
+          if (d.status === "playing" && state.roomStatus === "playing") {
+            state.scoreP1 = d.scoreP1 || 0;
+            state.scoreP2 = d.scoreP2 || 0;
+            if (typeof d.pairsLeft === "number") state.pairsLeft = d.pairsLeft;
+            if (d.lastMatch && d.lastMatch.ts > lastProcessedTs) {
+              lastProcessedTs = d.lastMatch.ts;
+              const { a, b } = d.lastMatch;
+              if (state.grid[a.r] && state.grid[a.r][a.c]) {
+                const path = findPath(a, b);
+                if (path) drawPath(path);
+                state.grid[a.r][a.c] = null;
+                state.grid[b.r][b.c] = null;
+                playTone(720, 0.08, "triangle");
+                setTimeout(() => { clearCanvas(); renderBoard(); updateHUD(); }, 200);
+              }
+            }
+            updateHUD();
+            if (state.pairsLeft === 0) endGame("Đã ghép hết tất cả các cặp!");
+          }
+        });
+      } catch (e) { console.warn("Snapshot error:", e); }
+    }
+
+    // Create Room
+    el("btnCreateRoom").addEventListener("click", async () => {
+      const code = String(Math.floor(1000 + Math.random() * 9000));
+      const hostName = el("playerNameInput").value.trim() || "Chủ phòng";
+      const sz = SIZES[state.size];
+      const totalPairs = (sz.rows * sz.cols) / 2;
+
+      state.mode = "online";
+      state.role = "host";
+      state.roomCode = code;
+      state.p1Name = hostName;
+      state.p2Name = "";
+      state.p2Joined = false;
+      state.roomStatus = "waiting";
+
+      if (firebaseActive && db) {
+        try {
+          const { doc, setDoc } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js");
+          await setDoc(doc(db, "artifacts", appId, "public", "data", "rooms", code), {
+            roomCode: code,
+            hostName,
+            guestName: "",
+            guestJoined: false,
+            size: state.size,
+            theme: state.theme,
+            duration: state.duration,
+            status: "waiting",
+            seed: Date.now(),
+            scoreP1: 0,
+            scoreP2: 0,
+            pairsLeft: totalPairs,
+            lastMatch: null
+          });
+          await subscribeFirebaseRoom(code);
+        } catch (e) { console.warn("Firestore create err:", e); }
+      }
+
+      window.location.hash = "room=" + code;
+      updateWaitingRoomUI();
+      switchScreen("waiting");
+      showToast("Đã tạo phòng #" + code + "!");
+    });
+
+    // Join Room
+    el("btnJoinRoom").addEventListener("click", async () => {
+      const code = el("roomCodeInput").value.trim();
+      if (!/^[0-9]{4}$/.test(code)) {
+        showToast("Vui lòng nhập đúng mã phòng gồm 4 số!");
+        return;
+      }
+      const guestName = el("playerNameInput").value.trim() || "Người chơi 2";
+
+      state.mode = "online";
+      state.role = "guest";
+      state.roomCode = code;
+      state.p2Name = guestName;
+      state.p2Joined = true;
+      state.roomStatus = "waiting";
+
+      if (firebaseActive && db) {
+        try {
+          const { doc, getDoc, updateDoc } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js");
+          const ref = doc(db, "artifacts", appId, "public", "data", "rooms", code);
+          const snap = await getDoc(ref);
+          if (!snap.exists()) {
+            showToast("Không tìm thấy phòng #" + code + " trên Firebase!");
+            return;
+          }
+          const d = snap.data();
+          state.p1Name = d.hostName || "Chủ phòng";
+          state.size = d.size || "medium";
+          state.theme = d.theme || "animals";
+          state.duration = d.duration || 180;
+          await updateDoc(ref, { guestName, guestJoined: true });
+          await subscribeFirebaseRoom(code);
+        } catch (e) { console.warn("Firestore join err:", e); }
+      }
+
+      window.location.hash = "room=" + code;
+      updateWaitingRoomUI();
+      switchScreen("waiting");
+      broadcastLocal({ type: "GUEST_JOIN", p2Name: guestName });
+      showToast("Đã vào phòng #" + code + "!");
+    });
+
+    // Host Start Match
+    el("btnHostStart").addEventListener("click", async () => {
+      if (state.role !== "host" || !state.p2Joined) return;
+      const newSeed = Date.now();
+      state.seed = newSeed;
+      state.roomStatus = "playing";
+
+      if (firebaseActive && db) {
+        try {
+          const { doc, updateDoc } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js");
+          const sz = SIZES[state.size];
+          await updateDoc(doc(db, "artifacts", appId, "public", "data", "rooms", state.roomCode), {
+            status: "playing",
+            seed: newSeed,
+            scoreP1: 0,
+            scoreP2: 0,
+            pairsLeft: (sz.rows * sz.cols) / 2,
+            lastMatch: null
+          });
+        } catch (e) { console.warn("Firestore start err:", e); }
+      }
+
+      broadcastLocal({
+        type: "GAME_START",
+        seed: newSeed,
+        size: state.size,
+        theme: state.theme,
+        duration: state.duration
+      });
+      enterGameScreen(true);
+    });
+
+    el("btnLeaveRoom").addEventListener("click", () => {
+      detachRoomListener();
+      state.role = null;
+      state.roomCode = "";
+      state.p2Joined = false;
+      state.roomStatus = "waiting";
+      window.location.hash = "";
+      switchScreen("lobby");
+    });
+
+    function copyTextFallback(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast("Đã copy link phòng!");
+    }
+
+    el("wrCopyLink").addEventListener("click", () => {
+      copyTextFallback(getShareUrl(state.roomCode));
+    });
+
+    el("wrShareZalo").addEventListener("click", async () => {
+      const url = getShareUrl(state.roomCode);
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "Pikachu Đối Kháng 2 Người",
+            text: "Vào phòng chờ Pikachu solo cùng mình! Mã phòng #" + state.roomCode,
+            url
+          });
+          return;
+        } catch (e) {}
+      }
+      copyTextFallback(url);
+    });
+
+    function checkHashRoom() {
+      const hash = window.location.hash || "";
+      const m = hash.match(/room=([0-9]{4})/);
+      if (m && !state.roomCode) {
+        el("roomCodeInput").value = m[1];
+        document.querySelector('[data-mode="online"]').click();
+        showToast("Đã nhận mã phòng #" + m[1] + " — nhập tên và bấm Vào phòng!");
+      }
+    }
+    window.addEventListener("hashchange", checkHashRoom);
+
+    // ===== GAME LOGIC =====
+    function enterGameScreen(isOnline = false) {
+      el("hudNameP1").textContent = isOnline ? state.p1Name + ":" : "P1:";
+      el("hudNameP2").textContent = isOnline ? (state.p2Name || "P2") + ":" : "P2:";
+      switchScreen("game");
+      initBoard(isOnline);
+    }
+
+    function initBoard(isOnline = false) {
+      const sz = SIZES[state.size];
+      state.rows = sz.rows;
+      state.cols = sz.cols;
+      const totalPairs = (state.rows * state.cols) / 2;
+      state.pairsLeft = totalPairs;
+      state.scoreP1 = 0;
+      state.scoreP2 = 0;
+      state.turn = 1;
+      state.selected = null;
+      state.paused = false;
+      state.timeLeft = state.duration;
+
+      const icons = THEMES[state.theme];
+      let pool = [];
+      for (let i = 0; i < totalPairs; i++) {
+        const ic = icons[i % icons.length];
+        pool.push(ic, ic);
+      }
+      const rand = isOnline && state.seed ? seededRandom(state.seed) : Math.random;
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(rand() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+
+      state.grid = Array.from({ length: state.rows + 2 }, () => Array(state.cols + 2).fill(null));
+      let idx = 0;
+      for (let r = 1; r <= state.rows; r++) {
+        for (let c = 1; c <= state.cols; c++) {
+          state.grid[r][c] = pool[idx++];
+        }
+      }
+
+      renderBoard();
+      updateHUD();
+      startTimer();
+    }
+
+    function computeTileSize() {
+      const vw = Math.min(window.innerWidth - 40, 960);
+      const vh = Math.max(window.innerHeight - 210, 320);
+      const w = Math.floor((vw - 24) / state.cols) - 3;
+      const h = Math.floor((vh - 24) / state.rows) - 3;
+      return Math.max(24, Math.min(54, Math.min(w, h)));
+    }
+
+    function renderBoard() {
+      const board = el("board");
+      const size = computeTileSize();
+      board.style.gridTemplateColumns = `repeat(${state.cols}, ${size}px)`;
+      board.style.gridTemplateRows = `repeat(${state.rows}, ${size}px)`;
+      board.innerHTML = "";
+
+      for (let r = 1; r <= state.rows; r++) {
+        for (let c = 1; c <= state.cols; c++) {
+          const val = state.grid[r][c];
+          const div = document.createElement("div");
+          div.className = "tile" + (val ? "" : " empty");
+          div.style.width = size + "px";
+          div.style.height = size + "px";
+          div.style.fontSize = Math.floor(size * 0.62) + "px";
+          div.textContent = val || "";
+          if (state.selected && state.selected.r === r && state.selected.c === c) {
+            div.classList.add("selected");
+          }
+          div.addEventListener("click", () => onTileClick(r, c));
+          board.appendChild(div);
+        }
+      }
+      const c = el("lineCanvas");
+      const cont = el("boardContainer");
+      c.width = cont.scrollWidth;
+      c.height = cont.scrollHeight;
+    }
+
+    async function onTileClick(r, c) {
+      if (state.paused || !state.grid[r][c]) return;
+      playTone(420, 0.05);
+
+      if (!state.selected) {
+        state.selected = { r, c };
+        renderBoard();
+        return;
+      }
+      if (state.selected.r === r && state.selected.c === c) {
+        state.selected = null;
+        renderBoard();
+        return;
+      }
+
+      const a = state.selected;
+      const b = { r, c };
+      if (state.grid[a.r][a.c] === state.grid[b.r][b.c]) {
+        const path = findPath(a, b);
+        if (path) {
+          playTone(720, 0.09, "triangle");
+          drawPath(path);
+          state.grid[a.r][a.c] = null;
+          state.grid[b.r][b.c] = null;
+          state.pairsLeft = Math.max(0, state.pairsLeft - 1);
+
+          const scorer = state.mode === "online"
+            ? (state.role === "host" ? 1 : 2)
+            : (state.mode === "2p" ? state.turn : 1);
+
+          if (scorer === 1) state.scoreP1++;
+          else state.scoreP2++;
+          if (state.mode === "2p") state.turn = state.turn === 1 ? 2 : 1;
+
+          const ts = Date.now();
+          lastProcessedTs = ts;
+
+          if (state.mode === "online") {
+            broadcastLocal({ type: "MATCH_PAIR", a, b, scorer });
+            if (firebaseActive && db && state.roomCode) {
+              import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js")
+                .then(({ doc, updateDoc }) => {
+                  updateDoc(doc(db, "artifacts", appId, "public", "data", "rooms", state.roomCode), {
+                    scoreP1: state.scoreP1,
+                    scoreP2: state.scoreP2,
+                    pairsLeft: state.pairsLeft,
+                    lastMatch: { a, b, scorer, ts }
+                  }).catch(e => console.warn(e));
+                }).catch(() => {});
+            }
+          }
+
+          state.selected = null;
+          setTimeout(() => {
+            clearCanvas();
+            renderBoard();
+            updateHUD();
+            if (state.pairsLeft === 0) {
+              endGame("Đã ghép hết tất cả các cặp!");
+            } else if (!hasAnyValidMove()) {
+              shuffleRemaining();
+              showToast("Hết nước đi — đã tự động xáo trộn!");
+            }
+          }, 220);
+          return;
+        }
+      }
+      playTone(180, 0.08, "sawtooth");
+      state.selected = { r, c };
+      renderBoard();
+    }
+
+    function findPath(start, end) {
+      const R = state.rows + 2;
+      const C = state.cols + 2;
+      const dirs = [[-1,0],[1,0],[0,-1],[0,1]];
+      const visited = Array.from({ length: R }, () => Array.from({ length: C }, () => [99,99,99,99]));
+      const queue = [];
+      for (let d = 0; d < 4; d++) {
+        const nr = start.r + dirs[d][0];
+        const nc = start.c + dirs[d][1];
+        if (nr >= 0 && nr < R && nc >= 0 && nc < C) {
+          if ((nr === end.r && nc === end.c) || state.grid[nr][nc] === null) {
+            visited[nr][nc][d] = 0;
+            queue.push({ r: nr, c: nc, d, turns: 0, path: [start, { r: nr, c: nc }] });
+          }
+        }
+      }
+      while (queue.length > 0) {
+        const cur = queue.shift();
+        if (cur.r === end.r && cur.c === end.c) return cur.path;
+        for (let d = 0; d < 4; d++) {
+          const nt = cur.turns + (d === cur.d ? 0 : 1);
+          if (nt > 2) continue;
+          const nr = cur.r + dirs[d][0];
+          const nc = cur.c + dirs[d][1];
+          if (nr < 0 || nr >= R || nc < 0 || nc >= C) continue;
+          if ((nr !== end.r || nc !== end.c) && state.grid[nr][nc] !== null) continue;
+          if (visited[nr][nc][d] > nt) {
+            visited[nr][nc][d] = nt;
+            queue.push({ r: nr, c: nc, d, turns: nt, path: [...cur.path, { r: nr, c: nc }] });
+          }
+        }
+      }
+      return null;
+    }
+
+    function hasAnyValidMove() {
+      const cells = [];
+      for (let r = 1; r <= state.rows; r++) {
+        for (let c = 1; c <= state.cols; c++) {
+          if (state.grid[r][c]) cells.push({ r, c, v: state.grid[r][c] });
+        }
+      }
+      for (let i = 0; i < cells.length; i++) {
+        for (let j = i + 1; j < cells.length; j++) {
+          if (cells[i].v === cells[j].v && findPath(cells[i], cells[j])) return true;
+        }
+      }
+      return false;
+    }
+
+    function shuffleRemaining() {
+      const vals = [];
+      for (let r = 1; r <= state.rows; r++) {
+        for (let c = 1; c <= state.cols; c++) {
+          if (state.grid[r][c]) vals.push(state.grid[r][c]);
+        }
+      }
+      for (let i = vals.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [vals[i], vals[j]] = [vals[j], vals[i]];
+      }
+      let idx = 0;
+      for (let r = 1; r <= state.rows; r++) {
+        for (let c = 1; c <= state.cols; c++) {
+          if (state.grid[r][c]) state.grid[r][c] = vals[idx++];
+        }
+      }
+      state.selected = null;
+      renderBoard();
+    }
+
+    function drawPath(path) {
+      const board = el("board");
+      const cont = el("boardContainer");
+      const canvas = el("lineCanvas");
+      const ctx = canvas.getContext("2d");
+      const boardRect = board.getBoundingClientRect();
+      const contRect = cont.getBoundingClientRect();
+      const size = computeTileSize();
+      const step = size + 3;
+      const pt = p => ({
+        x: (boardRect.left - contRect.left + cont.scrollLeft) + (p.c - 1) * step + size / 2,
+        y: (boardRect.top - contRect.top + cont.scrollTop) + (p.r - 1) * step + size / 2
+      });
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.save();
+      ctx.strokeStyle = "#00ff33";
+      ctx.lineWidth = 5;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.shadowColor = "#00ff33";
+      ctx.shadowBlur = 12;
+      ctx.beginPath();
+      const p0 = pt(path[0]);
+      ctx.moveTo(p0.x, p0.y);
+      for (let i = 1; i < path.length; i++) {
+        const pi = pt(path[i]);
+        ctx.lineTo(pi.x, pi.y);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function clearCanvas() {
+      el("lineCanvas").getContext("2d").clearRect(0, 0, el("lineCanvas").width, el("lineCanvas").height);
+    }
+
+    function updateHUD() {
+      el("scoreP1").textContent = state.scoreP1;
+      el("scoreP2").textContent = state.scoreP2;
+      el("pairsLeft").textContent = `Còn: ${state.pairsLeft} cặp`;
+      el("badgeP2").style.display = state.mode === "1p" ? "none" : "flex";
+      el("badgeP1").classList.toggle("active-turn", state.mode !== "2p" || state.turn === 1);
+      el("badgeP2").classList.toggle("active-turn", state.mode === "2p" && state.turn === 2);
+      el("timerText").textContent = state.timeLeft + "s";
+      el("timerBar").style.width = Math.max(0, (state.timeLeft / state.duration) * 100) + "%";
+    }
+
+    function startTimer() {
+      clearInterval(state.timerId);
+      state.timerId = setInterval(() => {
+        if (state.paused) return;
+        state.timeLeft--;
+        updateHUD();
+        if (state.timeLeft <= 0) endGame("Hết thời gian!");
+      }, 1000);
+    }
+
+    function endGame(reason) {
+      clearInterval(state.timerId);
+      let title = "KẾT THÚC!";
+      if (state.mode !== "1p") {
+        if (state.scoreP1 > state.scoreP2) title = "🏆 " + (state.mode === "online" ? state.p1Name : "NGƯỜI CHƠI 1") + " THẮNG!";
+        else if (state.scoreP2 > state.scoreP1) title = "🏆 " + (state.mode === "online" ? state.p2Name : "NGƯỜI CHƠI 2") + " THẮNG!";
+        else title = "🤝 HÒA NHAU!";
+      }
+      el("resTitle").textContent = title;
+      el("resDetail").textContent = reason;
+      el("resScores").textContent = state.mode === "1p"
+        ? `Điểm của bạn: ${state.scoreP1}`
+        : `${state.mode === "online" ? state.p1Name : "P1"}: ${state.scoreP1} điểm  —  ${state.mode === "online" ? state.p2Name : "P2"}: ${state.scoreP2} điểm`;
+      el("resultModal").classList.add("show");
+    }
+
+    el("btnStart").addEventListener("click", () => enterGameScreen(false));
+    el("btnNew").addEventListener("click", () => initBoard(state.mode === "online"));
+    el("btnShuffle").addEventListener("click", () => {
+      shuffleRemaining();
+      showToast("Đã xáo trộn bàn cờ!");
+    });
+    el("btnPause").addEventListener("click", () => {
+      state.paused = !state.paused;
+      el("btnPause").textContent = state.paused ? "TIẾP TỤC" : "TẠM DỪNG";
+    });
+    el("btnSound").addEventListener("click", () => {
+      state.soundOn = !state.soundOn;
+      el("btnSound").textContent = state.soundOn ? "ÂM: BẬT" : "ÂM: TẮT";
+    });
+    el("btnExit").addEventListener("click", () => {
+      clearInterval(state.timerId);
+      detachRoomListener();
+      state.roomStatus = "waiting";
+      switchScreen("lobby");
+    });
+    el("btnPlayAgain").addEventListener("click", () => {
+      el("resultModal").classList.remove("show");
+      initBoard(state.mode === "online");
+    });
+    el("btnBackLobby").addEventListener("click", () => {
+      el("resultModal").classList.remove("show");
+      detachRoomListener();
+      state.roomStatus = "waiting";
+      switchScreen("lobby");
+    });
+
+    window.addEventListener("resize", () => {
+      if (el("gameScreen").classList.contains("show")) renderBoard();
+    });
+
+    // Boot safely
+    initFirebaseSafe().then(() => {
+      checkHashRoom();
+    });
+  </script>
+</body>
+</html>
